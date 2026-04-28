@@ -81,9 +81,12 @@ body {
 .nav-tab.active { background:var(--accent); color:#000; font-weight:700; }
 .nav-tab:hover:not(.active) { background:var(--bg4); color:var(--text); }
 
-/* ── Sections ── */
+/* ── Sections — show/hide ── */
 .section { display:none; }
 .section.active { display:block; }
+
+
+
 
 /* ── Layout ── */
 .main-layout {
@@ -439,20 +442,69 @@ input[type=range]::-webkit-slider-thumb {
 .pseudocode {
   background:var(--bg3); border:1px solid var(--border); border-radius:8px;
   padding:14px; font-family:'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace; font-size:12px;
-  line-height:1.8;
+  line-height:1.8; position:relative;
 }
 .ps-line {
   padding:2px 8px; border-radius:4px; display:flex; gap:12px;
-  transition:background 0.15s;
+  transition:background 0.15s; position:relative; cursor:default;
 }
+.ps-line:hover { background:rgba(56,189,248,0.08); }
 .ps-line.highlight { background:rgba(56,189,248,0.15); border-left:3px solid var(--accent); }
 .ps-line.highlight-green { background:rgba(34,197,94,0.15); border-left:3px solid var(--green); }
 .ps-num { color:var(--text3); min-width:20px; text-align:right; flex-shrink:0; font-size:10px; }
-.ps-code { color:var(--text); white-space:pre; }
+.ps-code { color:var(--text); white-space:pre; flex:1; }
 .ps-comment { color:var(--text3); }
 .indent1 { padding-left:24px; }
 .indent2 { padding-left:48px; }
 .indent3 { padding-left:72px; }
+
+/* ── Pseudocode line tooltip ── */
+.ps-tooltip {
+  position:fixed;
+  z-index:9999;
+  max-width:300px;
+  background:var(--bg);
+  border:1px solid var(--accent);
+  border-radius:8px;
+  padding:10px 13px;
+  font-family: var(--font-ui);
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.6;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.12s;
+}
+.ps-tooltip.visible { opacity:1; }
+.ps-tooltip-title {
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--accent);
+  margin-bottom:5px;
+}
+.ps-tooltip-arrow {
+  position:absolute;
+  bottom:-6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:10px;
+  height:6px;
+  overflow:hidden;
+}
+.ps-tooltip-arrow::before {
+  content:'';
+  position:absolute;
+  top:-5px;
+  left:50%;
+  transform:translateX(-50%) rotate(45deg);
+  width:10px;
+  height:10px;
+  background:var(--bg);
+  border:1px solid var(--accent);
+}
 
 /* ── Step explanation ── */
 .step-box {
@@ -970,6 +1022,97 @@ input[type=range]::-webkit-slider-thumb {
   font-size: 14px;
 }
 .proof-insight b { color: var(--accent); }
+
+/* ── Greedy degree explanation note ── */
+.greedy-note {
+  border-radius:8px;overflow:hidden;
+  border:1px solid rgba(56,189,248,0.3);
+  background:rgba(56,189,248,0.04);
+  flex-shrink:0;
+}
+.greedy-note-header {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 14px;cursor:pointer;user-select:none;gap:10px;
+  background:rgba(56,189,248,0.07);
+  border-bottom:1px solid transparent;
+  transition:background 0.15s;
+}
+.greedy-note-header:hover { background:rgba(56,189,248,0.12); }
+.greedy-note-header.open  { border-bottom-color:rgba(56,189,248,0.2); }
+.greedy-note-icon  { font-size:14px;flex-shrink:0; }
+.greedy-note-title { font-size:11px;font-weight:700;color:var(--accent);
+                     text-transform:uppercase;letter-spacing:0.08em;flex:1; }
+.greedy-note-chev  { font-size:10px;color:var(--text3);transition:transform 0.2s;flex-shrink:0; }
+.greedy-note-chev.open { transform:rotate(180deg); }
+.greedy-note-body  { display:none;padding:14px 16px;flex-direction:column;gap:10px; }
+.greedy-note-body.open { display:flex; }
+.greedy-note-point {
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;color:var(--text2);line-height:1.65;
+}
+.greedy-note-dot {
+  width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;
+}
+.greedy-note-dot.blue   { background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:var(--accent); }
+.greedy-note-dot.yellow { background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);color:var(--yellow); }
+.greedy-note-dot.green  { background:rgba(52,211,153,0.18);border:1px solid rgba(52,211,153,0.45);color:var(--green); }
+.greedy-note-dot.purple { background:rgba(129,140,248,0.18);border:1px solid rgba(129,140,248,0.45);color:var(--accent2); }
+.greedy-note-example {
+  background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+  padding:10px 12px;font-size:12px;color:var(--text2);line-height:1.65;
+}
+.greedy-note-example strong { color:var(--text); }
+.greedy-note-keypoint {
+  background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.25);
+  border-radius:6px;padding:9px 12px;font-size:12px;color:var(--text2);line-height:1.6;
+}
+.greedy-note-keypoint strong { color:var(--green); }
+
+/* ── Try-it-in-visualizer button ── */
+.try-it-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, transform 0.1s;
+  text-decoration: none;
+}
+.try-it-btn:hover  { opacity: 0.85; transform: translateY(-1px); }
+.try-it-btn:active { transform: translateY(0); }
+.try-it-btn.greedy {
+  background: linear-gradient(135deg, rgba(52,211,153,0.25), rgba(56,189,248,0.15));
+  border: 1px solid rgba(52,211,153,0.5);
+  color: var(--green);
+}
+.try-it-btn.brute {
+  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(248,113,113,0.12));
+  border: 1px solid rgba(251,191,36,0.5);
+  color: var(--yellow);
+}
+.try-it-btn.counterex {
+  background: linear-gradient(135deg, rgba(248,113,113,0.18), rgba(251,191,36,0.1));
+  border: 1px solid rgba(248,113,113,0.45);
+  color: var(--red);
+}
+.try-it-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0 2px;
+}
+.try-it-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-style: italic;
+}
 </style>
 </head>
 <body>
@@ -977,7 +1120,7 @@ input[type=range]::-webkit-slider-thumb {
 <!-- ═══════════ HEADER ═══════════ -->
 <header class="header">
   <div>
-    <div class="header-brand">Algorithms II · CLO-3, CLO-4, CLO-5</div>
+    <div class="header-brand">Algorithms I · CLO-3, CLO-4, CLO-5</div>
     <div class="header-title">Independent Set</div>
   </div>
   <nav class="nav-tabs">
@@ -1290,6 +1433,76 @@ input[type=range]::-webkit-slider-thumb {
         </div>
       </div>
 
+      <!-- ── GREEDY DEGREE EXPLANATION NOTE ── -->
+      <div class="greedy-note" id="greedyNoteCard" style="display:none;">
+        <div class="greedy-note-header" id="greedyNoteHeader"
+             onclick="toggleGreedyNote()">
+          <span class="greedy-note-icon">💡</span>
+          <span class="greedy-note-title">How to read degree labels in greedy</span>
+          <span class="greedy-note-chev" id="greedyNoteChev">▼</span>
+        </div>
+        <div class="greedy-note-body" id="greedyNoteBody">
+
+          <div class="greedy-note-point">
+            <div class="greedy-note-dot blue">1</div>
+            <div>
+              <strong style="color:var(--text);">Degrees update after every pick.</strong><br>
+              The label <em>d=N</em> on each node shows its degree in the
+              <strong>current remaining graph G′</strong> — not the original graph G.
+              Every time a vertex v is selected, v and all its neighbours N(v) are removed.
+              This shrinks G′, so the surviving vertices can have lower degrees than before.
+            </div>
+          </div>
+
+          <div class="greedy-note-point">
+            <div class="greedy-note-dot yellow">2</div>
+            <div>
+              <strong style="color:var(--text);">Tie-breaking: when degrees are equal, any choice is valid.</strong><br>
+              If multiple vertices share the same minimum degree at a given step,
+              the greedy rule allows picking any one of them.
+              This implementation breaks ties by lowest vertex index, but a different
+              tie-breaking rule could produce a different — sometimes larger —
+              independent set.
+            </div>
+          </div>
+
+          <div class="greedy-note-point">
+            <div class="greedy-note-dot purple">3</div>
+            <div>
+              <strong style="color:var(--text);">Graph labels may show the original degree.</strong><br>
+              The degree displayed on a vertex is updated each step to reflect G′.
+              A vertex that originally had a high degree (e.g. d=4) can become a
+              minimum-degree vertex later, after its neighbours are removed —
+              making it a perfectly valid greedy choice at that step.
+            </div>
+          </div>
+
+          <div class="greedy-note-example" id="greedyNoteExample">
+            <strong>📌 Example — "Greedy Fails" preset:</strong><br>
+            Initially vertices 0, 1, and 4 all have degree 2 (minimum).
+            Greedy picks vertex 0 first (lowest index tie-break), then removes 0
+            and its neighbours. In the remaining graph G′, vertex 2 — which
+            originally had d=4 — may now have a much lower degree because several
+            of its neighbours were removed. So picking vertex 2 next is still
+            following the greedy rule correctly. The algorithm is not wrong;
+            it just happens that this sequence of locally optimal choices misses
+            the global maximum independent set.
+          </div>
+
+          <div class="greedy-note-keypoint">
+            <strong>🔑 Key point:</strong>
+            Greedy is <em>not wrong</em> if it selects a vertex that had a high
+            original degree — what matters is whether that vertex has
+            <strong>minimum degree in the current G′</strong> at that step.
+            The "Greedy Fails" preset is called that because greedy follows its
+            own rule correctly, yet still fails to find the maximum independent set.
+            This is what makes the problem hard: no simple local rule always finds
+            the global optimum.
+          </div>
+
+        </div>
+      </div>
+
       <!-- ── PSEUDOCODE + STEP HISTORY (side by side) ── -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-shrink:0;">
         <!-- Pseudocode -->
@@ -1337,9 +1550,9 @@ input[type=range]::-webkit-slider-thumb {
         </div>
       </div>
 
-    </div>
-  </div>
-</div>
+    </div><!-- end right-panel -->
+  </div><!-- end main-layout -->
+</div><!-- end sec-visualizer -->
 
 <!-- ═══════════════════════════════════════
      SECTION 2 – EDUCATION
@@ -1477,16 +1690,7 @@ input[type=range]::-webkit-slider-thumb {
           <!-- Pseudocode column -->
           <div>
             <h4 style="font-size:14px;margin-bottom:10px;color:var(--text);">Pseudocode</h4>
-            <div class="pseudocode">
-              <div class="ps-line"><span class="ps-num">1</span><span class="ps-code">GREEDY-INDEP-SET(G)</span></div>
-              <div class="ps-line"><span class="ps-num">2</span><span class="ps-code indent1">S ← ∅</span></div>
-              <div class="ps-line"><span class="ps-num">3</span><span class="ps-code indent1">G' ← copy of G</span></div>
-              <div class="ps-line"><span class="ps-num">4</span><span class="ps-code indent1"><b>while</b> G' has vertices:</span></div>
-              <div class="ps-line"><span class="ps-num">5</span><span class="ps-code indent2">v ← vertex with min degree in G'</span></div>
-              <div class="ps-line"><span class="ps-num">6</span><span class="ps-code indent2">S ← S ∪ {v}</span></div>
-              <div class="ps-line"><span class="ps-num">7</span><span class="ps-code indent2">Remove v and N(v) from G'</span></div>
-              <div class="ps-line"><span class="ps-num">8</span><span class="ps-code indent1"><b>return</b> S</span></div>
-            </div>
+            <div class="pseudocode" id="pseudocodeEdu"></div>
             <div class="info-box green" style="margin-top:10px;">
               <div class="info-box-title">Time Complexity: O(n²)</div>
               <p>Each of at most n iterations scans remaining vertex degrees O(n) and removes neighbours O(n).
@@ -1506,7 +1710,23 @@ input[type=range]::-webkit-slider-thumb {
                 can produce an IS of size O(log n) while the optimum is Ω(n).
               </p>
             </div>
-          </div>
+
+            <!-- ── Try it buttons ── -->
+            <div class="try-it-row" style="margin-top:12px;">
+              <span class="try-it-label">See it live:</span>
+              <button class="try-it-btn greedy"
+                onclick="goToVisualizer('cycle5','greedy')">
+                🌿 Run Greedy on C₅
+              </button>
+              <button class="try-it-btn brute"
+                onclick="goToVisualizer('cycle5','brute')">
+                🔨 Run Brute Force on C₅
+              </button>
+              <button class="try-it-btn counterex"
+                onclick="goToVisualizer('star','greedy')">
+                ⚠️ See Greedy Fail
+              </button>
+            </div>
 
           <!-- Counterexample column -->
           <div id="ce-panel">
@@ -1604,6 +1824,19 @@ input[type=range]::-webkit-slider-thumb {
               fundamental hardness of the problem (Håstad 1999).
             </p>
           </div>
+
+          <!-- ── Try it button ── -->
+          <div class="try-it-row" style="margin-top:12px;">
+            <span class="try-it-label">Replay this counterexample live:</span>
+            <button class="try-it-btn counterex"
+              onclick="goToVisualizer('star','greedy')">
+              ⚠️ Load "Greedy Fails" in Visualizer
+            </button>
+            <button class="try-it-btn brute"
+              onclick="goToVisualizer('star','brute')">
+              🔨 Compare with Brute Force
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1646,6 +1879,20 @@ input[type=range]::-webkit-slider-thumb {
           </div>
         </div>
 
+        <!-- ── Try it in Visualizer ── -->
+        <div class="try-it-row" style="margin-top:8px;padding-top:12px;
+             border-top:1px solid var(--border);">
+          <span class="try-it-label">Step through this in the Visualizer:</span>
+          <button class="try-it-btn greedy" id="workedExTryGreedy"
+            onclick="goToVisualizer(document.getElementById('workedExampleSelect').value,'greedy')">
+            🌿 Run Greedy on this Graph
+          </button>
+          <button class="try-it-btn brute" id="workedExTryBrute"
+            onclick="goToVisualizer(document.getElementById('workedExampleSelect').value,'brute')">
+            🔨 Run Brute Force on this Graph
+          </button>
+        </div>
+
       </div>
     </div>
 
@@ -1678,6 +1925,7 @@ input[type=range]::-webkit-slider-thumb {
     </div>
   </div>
 </div>
+</div><!-- fixed: closed education section -->
 
 <!-- ═══════════════════════════════════════
      SECTION 3 – NP-COMPLETENESS
@@ -1999,40 +2247,147 @@ input[type=range]::-webkit-slider-thumb {
         written down and transmitted in polynomial space.</p>
       </div>
       <div class="info-box" style="margin:12px 0;">
-        <div class="info-box-title">Polynomial-Time Verifier Algorithm</div>
-        <p>Given certificate <code>S</code>, the verifier performs exactly two checks:</p>
-        <div class="math">
-VERIFY-IS(G, k, S):
-  1. Check |S| ≥ k                        — O(|S|) = O(n)
-  2. For every pair u, v ∈ S:
-       if (u, v) ∈ E → REJECT              — O(|S|²) = O(n²) checks
-  3. ACCEPT
+        <div class="info-box-title">How the Verifier Works — Step by Step</div>
+        <p style="margin-bottom:12px;">
+          The verifier receives three things: the graph <code>G</code>, the target size <code>k</code>,
+          and the proposed answer <code>S</code> (the claimed independent set).
+          It runs exactly two checks. If both pass, it accepts. If either fails, it rejects immediately.
+        </p>
+
+        <!-- Check 1 -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;
+                    padding:12px 14px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="background:rgba(56,189,248,0.18);border:1px solid var(--accent);
+                         color:var(--accent);font-size:10px;font-weight:800;
+                         padding:2px 9px;border-radius:99px;">CHECK 1</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">Is the set big enough?</span>
+          </div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 6px;">
+            Count the vertices in <code>S</code> and check that the count is at least <code>k</code>.
+            This is just a single count — it takes <strong>O(n) time</strong>
+            because <code>S</code> has at most <code>n</code> vertices.
+          </p>
+          <div style="font-size:12px;color:var(--text3);background:var(--bg3);
+                      border-radius:5px;padding:7px 10px;">
+            If <code>|S| &lt; k</code> → <span style="color:var(--red);font-weight:700;">REJECT</span> immediately.
+            &nbsp;&nbsp;If <code>|S| ≥ k</code> → continue to Check 2.
+          </div>
         </div>
-        <p>Total verification time: <strong>O(n²)</strong> — polynomial in the input size.
-        Therefore Independent Set ∈ NP. <span class="proof-badge">✓ NP Membership Shown</span></p>
+
+        <!-- Check 2 -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;
+                    padding:12px 14px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="background:rgba(56,189,248,0.18);border:1px solid var(--accent);
+                         color:var(--accent);font-size:10px;font-weight:800;
+                         padding:2px 9px;border-radius:99px;">CHECK 2</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">Are all the vertices "independent"?</span>
+          </div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 6px;">
+            Look at every possible <em>pair</em> of vertices inside <code>S</code> and ask:
+            is there an edge between them? If you find even one edge inside <code>S</code>,
+            then <code>S</code> is not independent and must be rejected.
+          </p>
+          <div style="font-size:12px;color:var(--text3);background:var(--bg3);
+                      border-radius:5px;padding:7px 10px;margin-bottom:6px;">
+            Number of pairs to check: at most <code>|S|² ≤ n²</code> pairs
+            → <strong>O(n²) time</strong>.
+          </div>
+          <div style="font-size:12px;background:var(--bg3);border-radius:5px;padding:7px 10px;">
+            For any pair <code>(u, v)</code> both in <code>S</code>:
+            if edge <code>(u, v)</code> exists in <code>G</code>
+            → <span style="color:var(--red);font-weight:700;">REJECT</span>.
+            &nbsp;&nbsp;If no such pair found → <span style="color:var(--green);font-weight:700;">ACCEPT</span>.
+          </div>
+        </div>
+
+        <!-- Time summary -->
+        <div style="background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.25);
+                    border-radius:8px;padding:10px 14px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                      letter-spacing:0.09em;color:var(--green);margin-bottom:5px;">
+            Total verification time
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;
+                      font-size:12px;color:var(--text2);line-height:1.7;">
+            <span style="color:var(--text3);">Check 1:</span><span>Count |S| → <strong>O(n)</strong></span>
+            <span style="color:var(--text3);">Check 2:</span><span>Scan all pairs in S → <strong>O(n²)</strong></span>
+            <span style="color:var(--text3);">Total:</span>
+            <span><strong style="color:var(--green);">O(n²)</strong> — polynomial.
+              This is fast enough to qualify as a verifier, so <strong>Independent Set ∈ NP ✓</strong></span>
+          </div>
+        </div>
+
+        <p style="margin-top:10px;font-size:13px;color:var(--text2);line-height:1.65;">
+          Total verification time: <strong>O(n²)</strong> — polynomial in the input size.
+          Therefore Independent Set ∈ NP. <span class="proof-badge">✓ NP Membership Shown</span>
+        </p>
       </div>
 
       <!-- ── Why NP matters: brute-force is exponential ── -->
       <div class="info-box" style="margin:12px 0;border-left-color:var(--red);">
-        <div class="info-box-title" style="color:var(--red);">Why This Matters — Brute-Force is Exponential</div>
-        <p>Knowing IS ∈ NP tells us a solution can be <em>checked</em> quickly. It does not mean
-        one can be <em>found</em> quickly. The naive exact algorithm enumerates all subsets:</p>
-        <div class="math">
-BRUTE-IS(G, k):
-  for each subset S ⊆ V  (there are 2ⁿ subsets):
-    if |S| ≥ k and no edge (u,v) with u,v ∈ S:   — O(n²) per subset
-      return S
-  return "NO"
+        <div class="info-box-title" style="color:var(--red);">Why This Matters — Finding a Solution Is Much Harder Than Checking One</div>
+        <p style="margin-bottom:12px;">
+          Knowing IS ∈ NP means we can <em>check</em> a proposed solution quickly.
+          It says nothing about how hard it is to <em>find</em> one in the first place.
+          The only known exact algorithm tries every possible subset — here is how that works and why it is so slow:
+        </p>
 
-Time complexity: O(2ⁿ · n²)
+        <!-- Steps -->
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
 
-Example: n = 50  →  2⁵⁰ ≈ 10¹⁵ subsets.
-At 10⁹ operations/second that takes ≈ 10⁶ seconds (≈ 11 days) — per graph.
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:11px 14px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--yellow);margin-bottom:5px;">Step 1 — List every possible subset</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0;">
+              A graph with <code>n</code> vertices has exactly <strong>2ⁿ</strong> possible subsets
+              (each vertex is either included or not — like a binary switch).
+              For <code>n = 10</code> that is 1 024 subsets. For <code>n = 50</code> that is
+              <strong>1 000 000 000 000 000 subsets</strong> — more than a quadrillion.
+            </p>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:11px 14px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--yellow);margin-bottom:5px;">Step 2 — Check each subset</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0;">
+              For each subset, check whether it is a valid independent set
+              (run the same O(n²) pair check from the verifier above).
+              Keep the largest valid one found.
+            </p>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:11px 14px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--red);margin-bottom:5px;">Step 3 — The problem: total time is exponential</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 8px;">
+              Total work = (number of subsets) × (cost per subset)
+              = <strong>2ⁿ × O(n²) = O(2ⁿ · n²)</strong>.
+              The 2ⁿ term dominates and grows so fast that even the fastest computers cannot cope:
+            </p>
+            <div style="display:grid;grid-template-columns:auto auto auto;gap:4px 16px;
+                        font-size:12px;color:var(--text2);background:var(--bg3);
+                        border-radius:6px;padding:9px 12px;line-height:1.8;">
+              <span style="color:var(--text3);font-weight:600;">n</span>
+              <span style="color:var(--text3);font-weight:600;">Subsets (2ⁿ)</span>
+              <span style="color:var(--text3);font-weight:600;">Time at 10⁹ ops/sec</span>
+              <span>20</span><span>≈ 1 million</span><span style="color:var(--green);">≈ 1 ms ✓</span>
+              <span>30</span><span>≈ 1 billion</span><span style="color:var(--yellow);">≈ 1 second</span>
+              <span>50</span><span>≈ 10¹⁵</span><span style="color:var(--red);">≈ 11 days ✗</span>
+              <span>100</span><span>≈ 10³⁰</span><span style="color:var(--red);">longer than the age of the universe ✗</span>
+            </div>
+          </div>
         </div>
-        <p>This exponential wall is exactly why NP-completeness matters:
-        it is evidence (not proof) that no polynomial algorithm exists.
-        The verifier runs in O(n²); the best known solver runs in O(2ⁿ · poly(n)).
-        The gap between checking and finding is the heart of the P vs NP question.</p>
+
+        <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0;">
+          <strong style="color:var(--text);">The key gap:</strong>
+          The verifier runs in O(n²) — fast.
+          The best known solver runs in O(2ⁿ · n²) — exponentially slow.
+          NP-completeness is the formal statement that this gap very likely cannot be closed.
+          If someone found a polynomial-time algorithm for IS,
+          it would prove P = NP and solve thousands of open problems simultaneously.
+        </p>
       </div>
 
       <div class="proof-insight">
@@ -2050,7 +2405,72 @@ At 10⁹ operations/second that takes ≈ 10⁶ seconds (≈ 11 days) — per gr
       </div>
       <p>We reduce the known NP-complete problem <strong>Vertex Cover</strong> to Independent Set. Since Vertex Cover is NP-complete and we show VC ≤ₚ IS, it follows that IS is NP-hard. Combined with Step 1, IS is NP-complete.</p>
 
-      <!-- Construction -->
+      <!-- ── Why VC is NP-complete — closes the logical gap ── -->
+      <div style="
+        margin:14px 0;padding:14px 16px;
+        background:linear-gradient(135deg,rgba(129,140,248,0.07),rgba(56,189,248,0.04));
+        border:1px solid var(--border2);border-left:4px solid var(--accent2);
+        border-radius:0 8px 8px 0;">
+        <div style="
+          font-size:10px;font-weight:800;letter-spacing:0.12em;
+          text-transform:uppercase;color:var(--accent2);margin-bottom:8px;
+          display:flex;align-items:center;gap:8px;">
+          Why Vertex Cover Is NP-Complete — The Starting Point of Our Reduction
+          <span class="clo-chip clo-chip-5" style="font-size:9px;">CLO-5 · Premise</span>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.75;margin:0 0 8px;">
+          A reduction only transfers NP-hardness if the problem being reduced
+          <em>from</em> is itself NP-complete. We therefore need to justify that
+          Vertex Cover is NP-complete before we can use it as our starting point.
+          Vertex Cover was proved NP-complete by Richard Karp in his landmark 1972 paper
+          <em>"Reducibility Among Combinatorial Problems"</em>, which established 21
+          problems as NP-complete in a single paper.
+        </p>
+        <p style="font-size:13px;color:var(--text2);line-height:1.75;margin:0 0 8px;">
+          The reduction chain that grounds Vertex Cover in the original NP-complete problem is:
+        </p>
+        <!-- Reduction chain diagram -->
+        <div style="
+          display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+          padding:10px 12px;background:var(--bg3);border-radius:6px;
+          border:1px solid var(--border);font-size:12px;margin-bottom:10px;">
+          <span style="
+            background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.4);
+            color:var(--red);font-weight:700;padding:3px 10px;border-radius:6px;">
+            3-SAT
+          </span>
+          <span style="color:var(--accent);font-weight:700;">≤ₚ</span>
+          <span style="
+            background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);
+            color:var(--yellow);font-weight:700;padding:3px 10px;border-radius:6px;">
+            Clique
+          </span>
+          <span style="color:var(--accent);font-weight:700;">≤ₚ</span>
+          <span style="
+            background:rgba(129,140,248,0.14);border:1px solid rgba(129,140,248,0.4);
+            color:var(--accent2);font-weight:700;padding:3px 10px;border-radius:6px;">
+            Vertex Cover
+          </span>
+          <span style="color:var(--accent);font-weight:700;">≤ₚ</span>
+          <span style="
+            background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.4);
+            color:var(--green);font-weight:700;padding:3px 10px;border-radius:6px;">
+            Independent Set
+          </span>
+          <span style="font-size:11px;color:var(--text3);margin-left:4px;">← we prove this step</span>
+        </div>
+        <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+          <strong style="color:var(--text);">3-SAT is NP-complete</strong> by Cook's theorem (1971) — the foundational
+          result that proved the first NP-complete problem from first principles.
+          <strong style="color:var(--text);">Clique ≤ₚ Vertex Cover</strong>: a clique of size k in G corresponds to
+          an independent set of size k in the complement graph Ḡ, and the complement of that IS is
+          a VC of size |V|−k in Ḡ — a standard complement argument.
+          <strong style="color:var(--text);">We prove Vertex Cover ≤ₚ Independent Set</strong> (this step, below)
+          using the same complement duality directly on the original graph.
+          Each arrow ≤ₚ denotes a polynomial-time many-one reduction, so NP-hardness
+          propagates along the entire chain.
+        </p>
+      </div>
       <div class="clo-heading-row" style="margin:14px 0 6px;">
         <h4 style="font-size:13px;font-weight:700;color:var(--text);">2a — Reduction Construction</h4>
         <span class="clo-chip clo-chip-5">CLO-5 · Construction</span>
@@ -2086,50 +2506,228 @@ At 10⁹ operations/second that takes ≈ 10⁶ seconds (≈ 11 days) — per gr
           <text x="620" y="54" fill="#22c55e" font-size="11" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">YES ↔ YES</text>
           <line x1="524" y1="90" x2="590" y2="110" stroke="#ef4444" stroke-width="1.5"/>
           <text x="620" y="114" fill="#ef4444" font-size="11" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">NO ↔ NO</text>
-          <text x="350" y="145" text-anchor="middle" fill="#64748b" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">G has VC of size k  ⟺  G has IS of size |V| - k</text>
+          <text x="350" y="145" text-anchor="middle" fill="#64748b" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">G has VC of size k  ⇐⇒  G has IS of size |V| - k</text>
         </svg>
       </div>
 
       <!-- Forward direction -->
+      <div class="clo-heading-row" style="margin-bottom:8px;">
+        <h4 style="font-size:13px;font-weight:700;color:var(--text);">
+          2b &amp; 2c — Proving the ⇐⇒ (Both Directions)
+        </h4>
+        <span class="clo-chip clo-chip-5">CLO-5 · Forward &amp; Backward</span>
+      </div>
+
+      <!-- ⇐⇒ banner — the central claim of the whole reduction -->
+      <div style="
+        margin-bottom:14px;padding:16px 18px;
+        background:linear-gradient(135deg,rgba(56,189,248,0.08),rgba(129,140,248,0.08));
+        border:2px solid var(--accent2);border-radius:10px;text-align:center;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;
+                    color:var(--accent2);margin-bottom:8px;">The Core Claim of the Reduction</div>
+        <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.5;">
+          G has a Vertex Cover of size k
+          &nbsp;<span style="color:var(--accent);font-size:22px;vertical-align:middle;">⇐⇒</span>&nbsp;
+          G has an Independent Set of size |V|&nbsp;−&nbsp;k
+        </div>
+        <p style="font-size:12px;color:var(--text2);line-height:1.65;max-width:580px;margin:0 auto;">
+          The symbol <strong style="color:var(--accent);">⇐⇒</strong> means
+          <em>"if and only if"</em> — both statements are always true or always false together,
+          on every possible graph. This is what makes the reduction valid:
+          solving IS automatically solves VC, and vice versa.
+          We prove this in two halves — <strong>⟹ (2b)</strong> and <strong>⟸ (2c)</strong> —
+          and together they establish the full ⇐⇒.
+        </p>
+      </div>
+
+      <!-- 2b: Forward -->
       <div class="clo-heading-row" style="margin-bottom:6px;">
-        <h4 style="font-size:13px;font-weight:700;color:var(--text);">2b — Forward Direction (VC YES ⟹ IS YES)</h4>
+        <h4 style="font-size:13px;font-weight:700;color:var(--text);">
+          2b — First half &nbsp;
+          <span style="color:var(--accent);">⟹</span>
+          &nbsp; VC YES means IS YES
+        </h4>
         <span class="clo-chip clo-chip-5">CLO-5 · Forward</span>
       </div>
       <div class="info-box green" style="margin:0 0 4px;">
-        <div class="info-box-title">Claim: If G has a vertex cover C of size k, then S = V \ C is an IS of size |V| − k</div>
-        <div class="math">
-Proof (by contradiction):
-  Assume S = V \ C is NOT an independent set.
-  Then ∃ edge (u,v) ∈ E with both u ∈ S and v ∈ S.
-  But S = V \ C, so u ∉ C and v ∉ C.
-  This means (u,v) ∈ E has no endpoint in C — contradicting C being a vertex cover.
-  ∴ S is an independent set.  |S| = |V| − |C| = |V| − k.  ∎
+
+        <!-- Claim: human version first, formal second -->
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                      color:var(--text3);margin-bottom:6px;">What this claims — in plain English</div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+                      padding:10px 13px;font-size:13px;color:var(--text);line-height:1.65;">
+            If you can find a set of vertices C that
+            <strong>covers every edge</strong> (a Vertex Cover of size k),
+            then the leftover vertices — everything <em>not</em> in C — automatically form
+            a group where <strong>no two are connected</strong> (an Independent Set of size |V|&nbsp;−&nbsp;k).
+          </div>
+          <div style="margin-top:6px;font-size:11px;color:var(--text3);padding:6px 10px;
+                      background:var(--bg3);border-radius:5px;border:1px solid var(--border);">
+            <strong style="color:var(--text2);">Formal statement:</strong>
+            If C ⊆ V is a vertex cover with |C| = k,
+            then S = V \ C is an independent set with |S| = |V| − k.
+          </div>
+        </div>
+
+        <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 10px;">
+          <strong style="color:var(--text);">How we prove it:</strong>
+          We use contradiction — assume the leftover set is <em>not</em> independent,
+          then show that assumption breaks the definition of a vertex cover.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:7px;">
+
+          <div style="background:var(--bg);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--accent);margin-bottom:4px;">
+              Assumption — suppose the leftover set S is NOT independent
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              If S is not independent, then somewhere inside S there must be two vertices —
+              call them <code>u</code> and <code>v</code> — that are connected by an edge.
+              Both are in S, meaning both are <em>outside</em> C (since S = V \ C).
+            </p>
+          </div>
+
+          <div style="background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.3);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--red);margin-bottom:4px;">
+              Contradiction — C fails to cover the edge u–v
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              A Vertex Cover must have at least one endpoint of <em>every</em> edge inside C.
+              But edge u–v has <em>both</em> endpoints outside C — so C misses this edge entirely.
+              That contradicts C being a vertex cover.
+            </p>
+          </div>
+
+          <div style="background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.25);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--green);margin-bottom:4px;">
+              Conclusion — S must be independent ✓
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              The assumption led to a contradiction, so it must be false.
+              Therefore S = V \ C <em>is</em> an independent set.
+              Its size is |V| − |C| = |V| − k.
+              &nbsp;<strong style="color:var(--green);">⟹ proved ✓</strong>
+            </p>
+          </div>
+
         </div>
       </div>
-      <div class="proof-insight" style="margin-bottom:12px;">
-        The contradiction pivots on one fact: <b>a vertex cover must touch every edge.</b>
-        If S contained an edge, that edge would be untouched by C — breaking the cover.
+      <div class="proof-insight" style="margin:8px 0 16px;">
+        One-sentence summary of 2b: <b>If C covers all edges, then no edge can have both endpoints outside C — so the outside vertices form an IS.</b>
       </div>
 
-      <!-- Backward direction -->
+      <!-- 2c: Backward -->
       <div class="clo-heading-row" style="margin-bottom:6px;">
-        <h4 style="font-size:13px;font-weight:700;color:var(--text);">2c — Backward Direction (IS YES ⟹ VC YES)</h4>
+        <h4 style="font-size:13px;font-weight:700;color:var(--text);">
+          2c — Second half &nbsp;
+          <span style="color:var(--accent);">⟸</span>
+          &nbsp; IS YES means VC YES
+        </h4>
         <span class="clo-chip clo-chip-5">CLO-5 · Backward</span>
       </div>
       <div class="info-box green" style="margin:0 0 4px;">
-        <div class="info-box-title">Claim: If G has an IS S of size |V| − k, then C = V \ S is a VC of size k</div>
-        <div class="math">
-Proof (direct):
-  Let (u,v) ∈ E be any edge in G.
-  Since S is an independent set, not both u,v ∈ S.
-  Therefore at least one of u, v lies in V \ S = C.
-  So every edge has ≥ 1 endpoint in C → C is a vertex cover.
-  |C| = |V| − |S| = |V| − (|V| − k) = k.  ∎
+
+        <!-- Claim: human version first, formal second -->
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                      color:var(--text3);margin-bottom:6px;">What this claims — in plain English</div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+                      padding:10px 13px;font-size:13px;color:var(--text);line-height:1.65;">
+            If you have a group of vertices where
+            <strong>no two are connected</strong> (an Independent Set of size |V|&nbsp;−&nbsp;k),
+            then the remaining vertices — everything <em>not</em> in that group —
+            automatically <strong>cover every edge</strong> (a Vertex Cover of size k).
+          </div>
+          <div style="margin-top:6px;font-size:11px;color:var(--text3);padding:6px 10px;
+                      background:var(--bg3);border-radius:5px;border:1px solid var(--border);">
+            <strong style="color:var(--text2);">Formal statement:</strong>
+            If S ⊆ V is an independent set with |S| = |V| − k,
+            then C = V \ S is a vertex cover with |C| = k.
+          </div>
+        </div>
+
+        <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 10px;">
+          <strong style="color:var(--text);">How we prove it:</strong>
+          We prove it directly — we pick any edge and show C must touch it,
+          using only the definition of an independent set.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:7px;">
+
+          <div style="background:var(--bg);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--accent);margin-bottom:4px;">
+              Pick any edge in the graph
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              Take any edge — call its two endpoints <code>u</code> and <code>v</code>.
+              We need to show that at least one of them is in C.
+            </p>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--yellow);margin-bottom:4px;">
+              Use the definition of an independent set
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              S is an independent set — by definition, no two vertices inside S share an edge.
+              But <code>u</code> and <code>v</code> <em>do</em> share an edge.
+              So they cannot <em>both</em> be inside S.
+              That means at least one of them — say <code>u</code> — must be <em>outside</em> S.
+            </p>
+          </div>
+
+          <div style="background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.25);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--green);margin-bottom:4px;">
+              That vertex is in C — the edge is covered ✓
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              C is defined as every vertex not in S.
+              Since <code>u</code> is outside S, <code>u</code> is in C.
+              The edge u–v has an endpoint in C, so it is covered.
+              Since this works for <em>any</em> edge we choose,
+              C covers every edge in the graph — C is a Vertex Cover.
+              &nbsp;<strong style="color:var(--green);">⟸ proved ✓</strong>
+            </p>
+          </div>
+
+          <div style="background:var(--bg3);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;font-size:12px;color:var(--text2);">
+            <strong style="color:var(--text);">Size check:</strong>
+            |C| = |V| − |S| = |V| − (|V| − k) = k. &nbsp;
+            The cover has exactly size k, as required. &nbsp;<strong style="color:var(--green);">✓</strong>
+          </div>
+
         </div>
       </div>
-      <div class="proof-insight" style="margin-bottom:12px;">
-        The key step: <b>an independent set has no internal edges</b>, so every edge in G must have
-        at least one endpoint outside S — which is exactly the definition of a vertex cover.
+      <div class="proof-insight" style="margin:8px 0 16px;">
+        One-sentence summary of 2c: <b>An IS has no internal edges, so every edge must have an endpoint outside the IS — meaning the outside vertices cover all edges.</b>
+      </div>
+
+      <!-- ⇐⇒ complete -->
+      <div style="
+        margin-bottom:14px;padding:12px 16px;
+        background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.3);
+        border-radius:8px;font-size:13px;color:var(--text2);line-height:1.65;">
+        <strong style="color:var(--green);">Both halves proved.</strong>
+        2b showed <strong>⟹</strong> and 2c showed <strong>⟸</strong>.
+        Together they establish the full biconditional:
+        <span style="color:var(--accent);font-weight:700;font-size:15px;"> ⇐⇒ </span>
+        G has a VC of size k if and only if G has an IS of size |V|&nbsp;−&nbsp;k.
+        The reduction is correct.
       </div>
 
       <!-- Polynomiality -->
@@ -2138,14 +2736,72 @@ Proof (direct):
         <span class="clo-chip clo-chip-5">CLO-5 · Polynomiality</span>
       </div>
       <div class="info-box" style="margin:0 0 12px;">
-        <div class="info-box-title">f runs in polynomial time</div>
-        <p>The reduction function <code>f(G, k) = (G, |V| − k)</code> requires:</p>
-        <div class="math">
-- Copy G:            O(|V| + |E|)   — proportional to input size
-- Compute |V| − k:   O(1)
-Total:               O(|V| + |E|)   — polynomial in the input size  ∎
+        <div class="info-box-title">Why the Reduction Itself Is Fast (Polynomial Time)</div>
+
+        <p style="font-size:13px;color:var(--text2);line-height:1.65;margin:0 0 10px;">
+          A reduction is only valid if it runs in polynomial time.
+          Otherwise the reduction itself could be doing the hard work,
+          which would make the whole argument circular.
+          Here is exactly what the reduction function <code>f(G, k)</code> does
+          and how long each part takes:
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
+
+          <div style="background:var(--bg);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--accent);margin-bottom:4px;">
+              Task 1 — Copy the graph G
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              We keep the same graph and pass it straight through to the IS solver.
+              Copying a graph means copying its vertex list and edge list.
+              That takes time proportional to the size of the input:
+              <strong>O(|V| + |E|)</strong> — linear in the input size.
+            </p>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);
+                      border-radius:7px;padding:10px 13px;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                        letter-spacing:0.09em;color:var(--accent);margin-bottom:4px;">
+              Task 2 — Change the target number from k to |V| − k
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0;">
+              This is a single subtraction.
+              We already know |V| (the number of vertices), so computing
+              |V| − k is one arithmetic operation: <strong>O(1)</strong>.
+            </p>
+          </div>
+
         </div>
-        <p>This is a <b>polynomial-time many-one reduction</b> (Karp reduction), confirming the reduction is valid.</p>
+
+        <div style="background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.25);
+                    border-radius:8px;padding:10px 14px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;
+                      letter-spacing:0.09em;color:var(--green);margin-bottom:6px;">
+            Total time for the reduction
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 14px;
+                      font-size:12px;color:var(--text2);line-height:1.8;">
+            <span style="color:var(--text3);">Copy graph:</span>
+            <span><strong>O(|V| + |E|)</strong> — proportional to input size</span>
+            <span style="color:var(--text3);">Compute |V| − k:</span>
+            <span><strong>O(1)</strong> — one subtraction</span>
+            <span style="color:var(--text3);border-top:1px solid var(--border);padding-top:4px;">Total:</span>
+            <span style="border-top:1px solid var(--border);padding-top:4px;">
+              <strong style="color:var(--green);">O(|V| + |E|)</strong>
+              — polynomial. The reduction is valid. &nbsp;<strong>∎</strong>
+            </span>
+          </div>
+        </div>
+
+        <p style="margin-top:10px;font-size:13px;color:var(--text2);line-height:1.65;">
+          This is called a <strong>polynomial-time many-one reduction</strong> (also known as a Karp reduction).
+          The fact that it runs in polynomial time is what allows NP-hardness to transfer
+          from Vertex Cover to Independent Set.
+        </p>
       </div>
       <div class="proof-insight" style="margin-bottom:12px;">
         Why this matters: <b>if the reduction itself were exponential, we couldn't conclude anything</b> —
@@ -2301,8 +2957,8 @@ Total:               O(|V| + |E|)   — polynomial in the input size  ∎
         <div style="padding:10px 12px;">
           <div class="stats-grid">
             <div class="stat-card"><div class="stat-value" id="bruteOps">0</div><div class="stat-label">Subsets checked</div></div>
-            <div class="stat-card"><div class="stat-value" id="bruteIS">—</div><div class="stat-label">IS Size</div></div>
-            <div class="stat-card"><div class="stat-value" id="bruteTime">—</div><div class="stat-label">ms</div></div>
+            <div class="stat-card"><div class="stat-value" id="bruteIS">—</div><div class="stat-label">IS Size found</div></div>
+            <div class="stat-card"><div class="stat-value" id="bruteTime">—</div><div class="stat-label">Time (ms)</div></div>
           </div>
           <div style="margin-top:8px;font-size:12px;color:var(--text2);" id="bruteResult">Press ⚡ Build to load a graph.</div>
           <div style="margin-top:4px;" id="bruteSetDisplay"></div>
@@ -2323,9 +2979,9 @@ Total:               O(|V| + |E|)   — polynomial in the input size  ∎
         <canvas id="greedyCanvas" width="400" height="260" style="width:100%;display:block;"></canvas>
         <div style="padding:10px 12px;">
           <div class="stats-grid">
-            <div class="stat-card"><div class="stat-value" id="greedyOps">0</div><div class="stat-label">Operations</div></div>
-            <div class="stat-card"><div class="stat-value" id="greedyIS">—</div><div class="stat-label">IS Size</div></div>
-            <div class="stat-card"><div class="stat-value" id="greedyTime">—</div><div class="stat-label">ms</div></div>
+            <div class="stat-card"><div class="stat-value" id="greedyOps">0</div><div class="stat-label">Iterations</div></div>
+            <div class="stat-card"><div class="stat-value" id="greedyIS">—</div><div class="stat-label">IS Size found</div></div>
+            <div class="stat-card"><div class="stat-value" id="greedyTime">—</div><div class="stat-label">Time (ms)</div></div>
           </div>
           <div style="margin-top:8px;font-size:12px;color:var(--text2);" id="greedyResult">Press ⚡ Build to load a graph.</div>
           <div style="margin-top:4px;" id="greedySetDisplay"></div>
@@ -2404,6 +3060,135 @@ Total:               O(|V| + |E|)   — polynomial in the input size  ∎
          VERDICT PANEL (shown after completion)
     ══════════════════════════════════════════ -->
     <div id="cmpVerdict" style="display:none;margin-top:14px;"></div>
+
+    <!-- ══════════════════════════════════════════
+         ANALYSIS PANEL — always visible
+    ══════════════════════════════════════════ -->
+    <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+      <!-- Greedy column -->
+      <div style="background:var(--bg2);border:1px solid rgba(52,211,153,0.3);
+                  border-radius:10px;overflow:hidden;">
+        <div style="padding:12px 16px;background:rgba(52,211,153,0.08);
+                    border-bottom:1px solid rgba(52,211,153,0.2);
+                    display:flex;align-items:center;gap:8px;">
+          <span style="font-size:15px;">🌿</span>
+          <span style="font-size:13px;font-weight:700;color:var(--green);">Greedy Heuristic</span>
+          <span style="margin-left:auto;font-size:10px;font-weight:700;color:var(--green);
+                       background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.3);
+                       padding:2px 8px;border-radius:99px;">O(n²)</span>
+        </div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--green);margin-bottom:5px;">✅ When to use it</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Use greedy when your graph is <strong>large</strong> (n &gt; 20), when an
+              <strong>approximate answer is acceptable</strong>, or when speed matters more
+              than finding the exact maximum. It works well in practice for sparse graphs
+              and real-world scheduling or network problems where a near-optimal solution
+              is good enough.
+            </p>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--red);margin-bottom:5px;">❌ When it fails</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Greedy can produce a <strong>suboptimal IS</strong> on adversarial graphs —
+              especially those with high-degree "hub" vertices whose removal eliminates
+              many otherwise-good candidates. It has <strong>no provable approximation
+              guarantee</strong>: on worst-case inputs it can miss the optimal IS by a
+              factor of O(n / log n) (Håstad 1999). It also gives different answers
+              depending on how ties are broken.
+            </p>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--text3);margin-bottom:5px;">⚡ Key difference</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Greedy makes <strong>one pass</strong> through the graph and never backtracks.
+              Each decision is locally optimal but globally blind — it cannot "see" that
+              an early pick might cut off a larger IS later on.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brute Force column -->
+      <div style="background:var(--bg2);border:1px solid rgba(251,191,36,0.3);
+                  border-radius:10px;overflow:hidden;">
+        <div style="padding:12px 16px;background:rgba(251,191,36,0.07);
+                    border-bottom:1px solid rgba(251,191,36,0.2);
+                    display:flex;align-items:center;gap:8px;">
+          <span style="font-size:15px;">🔨</span>
+          <span style="font-size:13px;font-weight:700;color:var(--yellow);">Brute Force (Exact)</span>
+          <span style="margin-left:auto;font-size:10px;font-weight:700;color:var(--yellow);
+                       background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);
+                       padding:2px 8px;border-radius:99px;">O(2ⁿ·n²)</span>
+        </div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--green);margin-bottom:5px;">✅ When to use it</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Use brute force only on <strong>very small graphs</strong> (n ≤ 20 or so) where
+              the exact maximum IS is required. It is the right choice for
+              <strong>verification</strong> (confirming greedy's answer is optimal or not),
+              for teaching purposes, and for exhaustive search in puzzles or
+              small constraint-satisfaction problems.
+            </p>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--red);margin-bottom:5px;">❌ When it fails</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Brute force becomes completely <strong>impractical beyond ~25 vertices</strong>.
+              At n=50 it would need to check 2⁵⁰ ≈ 10¹⁵ subsets — millions of years of
+              computation on modern hardware. It also provides no partial answer if
+              interrupted: it must finish all 2ⁿ checks before it can declare a winner.
+            </p>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                        color:var(--text3);margin-bottom:5px;">⚡ Key difference</div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.65;margin:0;">
+              Brute force checks <strong>all 2ⁿ subsets</strong> and is therefore
+              guaranteed to find the exact maximum IS. It trades time for correctness —
+              the opposite tradeoff to greedy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Head-to-head difference box -->
+    <div style="margin-top:12px;padding:14px 18px;
+                background:var(--bg2);border:1px solid var(--border2);border-radius:10px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">
+        📊 Head-to-Head: The Core Difference
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;">
+        <div style="text-align:center;padding:10px;background:rgba(52,211,153,0.07);
+                    border:1px solid rgba(52,211,153,0.2);border-radius:8px;">
+          <div style="font-size:18px;font-weight:800;color:var(--green);">O(n²)</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:3px;">Greedy — fast, approximate</div>
+        </div>
+        <div style="text-align:center;font-size:20px;color:var(--text3);">vs</div>
+        <div style="text-align:center;padding:10px;background:rgba(251,191,36,0.07);
+                    border:1px solid rgba(251,191,36,0.2);border-radius:8px;">
+          <div style="font-size:18px;font-weight:800;color:var(--yellow);">O(2ⁿ·n²)</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:3px;">Brute Force — slow, exact</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);line-height:1.7;margin-top:12px;margin-bottom:0;">
+        For <strong>n = 10</strong>: greedy does ~100 operations; brute force checks 1 024 subsets —
+        both feasible, but brute force is ~10× slower. For <strong>n = 30</strong>: greedy does ~900
+        operations in microseconds; brute force needs ~10⁹ checks — taking over a second.
+        For <strong>n = 50</strong>: greedy finishes instantly; brute force would take
+        <em>millions of years</em>. This exponential gap is why NP-complete problems are considered
+        intractable and why no known algorithm bridges this divide.
+      </p>
+    </div>
 
     <!-- Scalability table -->
     <div class="vis-card" style="margin-top:16px;">
@@ -2556,7 +3341,7 @@ Total:               O(|V| + |E|)   — polynomial in the input size  ∎
       <div class="bm-empty-sub">Configure the parameters above and click <b>Run Benchmark</b> to measure both algorithms across a range of graph sizes.</div>
     </div>
 
-  </div>
+  </div><!-- end bm-page -->
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -2691,6 +3476,7 @@ function buildGraph(vertices, edges, k) {
   renderCounterexample();
   syncWorkedExampleSelector();
   renderAlgoExplainPanel(currentAlgo, false);
+  updateGreedyNote();
   updateBruteWarning();
 }
 
@@ -2876,6 +3662,7 @@ function selectAlgo(name) {
   document.getElementById('infoAlgoDetail').textContent =
     isGreedy ? 'Min-degree selection · O(n²)' : 'All 2ⁿ subsets · O(2ⁿ·n²)';
   renderAlgoExplainPanel(name, false);
+  updateGreedyNote();
   renderPseudocode(-1);
   updateBruteWarning();
   resetAll();
@@ -2976,7 +3763,20 @@ function renderAlgoExplainPanel(name, bruteBlocked) {
   }
 }
 
-// ─── Visualizer intro banner toggle ────────────────────────
+// ─── Navigation helper ─────────────────────────────────────
+// Jump to the Visualizer, load a preset, and select an algorithm.
+// algo: 'greedy' | 'brute'   preset: any key in PRESETS
+function goToVisualizer(preset, algo) {
+  showSection('visualizer');
+  if (preset && PRESETS[preset]) {
+    const p = PRESETS[preset];
+    buildGraph(p.vertices, p.edges, p.k, preset);
+  }
+  if (algo) selectAlgo(algo);
+  // Scroll the visualizer into view
+  const el = document.getElementById('sec-visualizer');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function toggleVizIntro() {
   const body = document.getElementById('vizIntroBody');
   const chev = document.getElementById('vizIntroChevron');
@@ -2985,27 +3785,132 @@ function toggleVizIntro() {
   chev.style.transform = open ? '' : 'rotate(180deg)';
 }
 
+// ─── Greedy note card ───────────────────────────────────────
+function toggleGreedyNote() {
+  const body = document.getElementById('greedyNoteBody');
+  const chev = document.getElementById('greedyNoteChev');
+  const hdr  = document.getElementById('greedyNoteHeader');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  chev.classList.toggle('open', !open);
+  hdr.classList.toggle('open',  !open);
+}
+
+function updateGreedyNote() {
+  const card = document.getElementById('greedyNoteCard');
+  if (!card) return;
+  // Show only when greedy is selected
+  const show = (currentAlgo === 'greedy');
+  card.style.display = show ? 'block' : 'none';
+  // Tailor the example text to the current preset
+  const ex = document.getElementById('greedyNoteExample');
+  if (!ex) return;
+  const isFailPreset = graph.edges && graph.edges.length === 7 &&
+    graph.vertices && graph.vertices.length === 6;
+  if (isFailPreset) {
+    ex.innerHTML = `<strong>📌 Example — "Greedy Fails" preset (current graph):</strong><br>
+      Initially vertices 0, 1, and 4 all have degree 2 (minimum).
+      Greedy picks vertex <strong>0</strong> first (lowest-index tie-break), then removes 0
+      and its neighbours {1, 2}. In the remaining graph G′, vertex 2 — which originally
+      had d=4 — is now gone. The survivors recalculate degrees in G′.
+      Greedy next picks vertex <strong>3</strong> (minimum degree in G′),
+      giving IS = {0, 3} of size 2. The optimal IS is {1, 2, 4} of size 3.
+      Greedy followed its rule perfectly — it simply cannot see that the global
+      optimum required <em>not</em> picking 0 first.`;
+  } else {
+    ex.innerHTML = `<strong>📌 Example — "Greedy Fails" preset:</strong><br>
+      Initially vertices 0, 1, and 4 all have degree 2 (minimum).
+      Greedy picks vertex 0 first (lowest-index tie-break), then removes 0
+      and its neighbours. In the remaining graph G′, vertex 2 — which originally
+      had d=4 — may now have a much lower degree because several of its neighbours
+      were removed. So picking vertex 2 next still follows the greedy rule.
+      The algorithm is not wrong; it just happens that this sequence of locally
+      optimal choices misses the global maximum independent set.
+      <br><em>Load the ⚠️ Greedy Fails preset to see this live.</em>`;
+  }
+}
+
 // ─── Pseudocode ────────────────────────────────────────────
 const PS_GREEDY = [
-  { code: 'GREEDY-IS(G)', indent: 0 },
-  { code: 'S ← ∅; G′ ← copy of G', indent: 1 },
-  { code: 'while G′ has vertices:', indent: 1 },
-  { code: 'v ← vertex of min degree in G′', indent: 2 },
-  { code: 'S ← S ∪ {v}', indent: 2 },
-  { code: 'Remove v and N(v) from G′', indent: 2 },
-  { code: 'return S', indent: 1 },
+  { code: 'GREEDY-IS(G)', indent: 0,
+    tip: 'Function definition. G is the input graph. The algorithm will return an independent set S.' },
+  { code: 'S ← ∅; G′ ← copy of G', indent: 1,
+    tip: 'Initialise S as the empty set (our independent set starts empty). Make a working copy G′ so we can delete vertices without changing the original graph.' },
+  { code: 'while G′ has vertices:', indent: 1,
+    tip: 'Keep looping as long as there are still vertices left in G′ to consider. Every iteration adds exactly one vertex to S.' },
+  { code: 'v ← vertex of min degree in G′', indent: 2,
+    tip: 'Pick the vertex v that currently has the fewest neighbours in G′. Choosing the lowest-degree vertex is the greedy rule — it blocks the fewest future candidates when removed.' },
+  { code: 'S ← S ∪ {v}', indent: 2,
+    tip: 'Add v to the independent set S. v is safe to add because we only chose it after ensuring no neighbours of v are already in S (they were removed in the previous iteration).' },
+  { code: 'Remove v and N(v) from G′', indent: 2,
+    tip: 'Delete v and all its neighbours N(v) from G′. Neighbours must be removed because they share an edge with v — they can never be in the same independent set as v.' },
+  { code: 'return S', indent: 1,
+    tip: 'Return the independent set S. At this point G′ is empty, so every vertex in the original graph is either in S or was a neighbour of some vertex in S.' },
 ];
 
 const PS_BRUTE = [
-  { code: 'BRUTE-IS(G, k)', indent: 0 },
-  { code: 'best ← ∅', indent: 1 },
-  { code: 'for each S ⊆ V:', indent: 1 },
-  { code: 'ops++', indent: 2 },
-  { code: 'if |S| ≥ |best| and IS(S):', indent: 2 },
-  { code: 'Check ∀ u,v ∈ S: (u,v) ∉ E', indent: 3 },
-  { code: 'best ← S', indent: 3 },
-  { code: 'return best', indent: 1 },
+  { code: 'BRUTE-IS(G, k)', indent: 0,
+    tip: 'Function definition. G is the graph, k is the target IS size. The algorithm checks every possible subset and returns the largest independent set found.' },
+  { code: 'best ← ∅', indent: 1,
+    tip: 'Initialise best as the empty set. We will update this whenever we find a valid independent set larger than the current best.' },
+  { code: 'for each S ⊆ V:', indent: 1,
+    tip: 'Loop over every possible subset of vertices. There are 2ⁿ subsets in total (one for each binary pattern of n bits). This is why brute force is exponential.' },
+  { code: 'ops++', indent: 2,
+    tip: 'Count this as one operation. We use this to measure how much work brute force does compared to greedy.' },
+  { code: 'if |S| ≥ |best| and IS(S):', indent: 2,
+    tip: 'Check two things: (1) Is this subset larger than our current best? (2) Is it actually an independent set? We only check independence if the subset is large enough to improve best — this is a small optimisation.' },
+  { code: 'Check ∀ u,v ∈ S: (u,v) ∉ E', indent: 3,
+    tip: 'For every pair of vertices (u, v) in the subset S, check that no edge exists between them. If even one edge is found, S is not an independent set and we reject it. This takes O(|S|²) checks per subset.' },
+  { code: 'best ← S', indent: 3,
+    tip: 'S is a valid independent set and is larger than best — update best to S. After the loop finishes, best will be the maximum independent set.' },
+  { code: 'return best', indent: 1,
+    tip: 'Return the largest independent set found. This is the exact maximum IS — brute force never misses it, unlike greedy.' },
 ];
+
+// ── Shared floating tooltip element ──────────────────────
+let _psTooltipEl = null;
+function _getPsTip() {
+  if (!_psTooltipEl) {
+    _psTooltipEl = document.createElement('div');
+    _psTooltipEl.className = 'ps-tooltip';
+    _psTooltipEl.innerHTML =
+      `<div class="ps-tooltip-title" id="psTipTitle"></div>
+       <div id="psTipBody"></div>
+       <div class="ps-tooltip-arrow"></div>`;
+    document.body.appendChild(_psTooltipEl);
+  }
+  return _psTooltipEl;
+}
+
+function _showPsTip(el, lineNum, tipText) {
+  const tip = _getPsTip();
+  document.getElementById('psTipTitle').textContent = `Line ${lineNum}`;
+  document.getElementById('psTipBody').textContent  = tipText;
+  tip.classList.add('visible');
+  _positionPsTip(el);
+}
+
+function _positionPsTip(el) {
+  const tip  = _getPsTip();
+  const rect = el.getBoundingClientRect();
+  tip.style.left   = `${rect.left + rect.width / 2 - 150}px`;
+  tip.style.top    = `${rect.top - tip.offsetHeight - 10 + window.scrollY}px`;
+  // Clamp to viewport
+  const tipRect = tip.getBoundingClientRect();
+  if (tipRect.left < 8)
+    tip.style.left = '8px';
+  if (tipRect.right > window.innerWidth - 8)
+    tip.style.left = `${window.innerWidth - tipRect.width - 8}px`;
+  if (tipRect.top < 8) {
+    // Flip below the line
+    tip.style.top = `${rect.bottom + 10 + window.scrollY}px`;
+  }
+}
+
+function _hidePsTip() {
+  const tip = _getPsTip();
+  tip.classList.remove('visible');
+}
 
 function renderPseudocode(highlightLine, color) {
   const ps = currentAlgo === 'greedy' ? PS_GREEDY : PS_BRUTE;
@@ -3014,11 +3919,21 @@ function renderPseudocode(highlightLine, color) {
     let cls = 'ps-line';
     if (i === highlightLine) cls += (color === 'green') ? ' highlight-green' : ' highlight';
     const indent = ['', 'indent1', 'indent2', 'indent3'][line.indent] || '';
-    return `<div class="${cls} ${indent}">
+    const tip = line.tip ? line.tip.replace(/'/g, '&#39;').replace(/"/g, '&quot;') : '';
+    return `<div class="${cls} ${indent}"
+      data-tip="${tip}" data-linenum="${i+1}"
+      onmouseenter="this._tipTxt&&_showPsTip(this,this.dataset.linenum,this._tipTxt)"
+      onmouseleave="_hidePsTip()">
       <span class="ps-num">${i+1}</span>
       <span class="ps-code">${line.code}</span>
+      ${tip ? `<span style="font-size:10px;color:var(--text3);margin-left:auto;flex-shrink:0;align-self:center;padding-left:6px;">?</span>` : ''}
     </div>`;
   }).join('');
+  // Attach tip text as property (avoids HTML escaping issues)
+  ps.forEach((line, i) => {
+    const div = el.children[i];
+    if (div && line.tip) div._tipTxt = line.tip;
+  });
 }
 
 // ─── Pure-computation helpers (no DOM side-effects) ───────
@@ -4388,8 +5303,9 @@ function runComparisonWithCurrentGraph() {
   cmpBuilt       = true;
 
   // Update time stats
-  document.getElementById('greedyTime').textContent = cmpGreedyMs;
-  document.getElementById('bruteTime').textContent  = cmpBruteMs;
+  const fmtMs = v => (v === '—' || v === 0 || v === '0.00') ? (v === '—' ? '—' : '<1') : String(v);
+  document.getElementById('greedyTime').textContent = fmtMs(cmpGreedyMs);
+  document.getElementById('bruteTime').textContent  = fmtMs(cmpBruteMs);
   document.getElementById('bruteOps').textContent   = bOps || (n>BRUTE_THRESHOLD ? '—' : 0);
   document.getElementById('greedyOps').textContent  = gTrace.length;
 
@@ -5732,11 +6648,34 @@ window.addEventListener('resize', () => {
 })(); // end NP viz IIFE
 
 
+// ── Education-tab pseudocode (always greedy, with tooltips) ─
+function renderPseudocodeEdu() {
+  const el = document.getElementById('pseudocodeEdu');
+  if (!el) return;
+  el.innerHTML = PS_GREEDY.map((line, i) => {
+    const indent = ['', 'indent1', 'indent2', 'indent3'][line.indent] || '';
+    return `<div class="ps-line ${indent}"
+      data-linenum="${i+1}"
+      onmouseenter="this._tipTxt&&_showPsTip(this,this.dataset.linenum,this._tipTxt)"
+      onmouseleave="_hidePsTip()">
+      <span class="ps-num">${i+1}</span>
+      <span class="ps-code">${line.code}</span>
+      ${line.tip ? `<span style="font-size:10px;color:var(--text3);margin-left:auto;flex-shrink:0;align-self:center;padding-left:6px;">?</span>` : ''}
+    </div>`;
+  }).join('');
+  PS_GREEDY.forEach((line, i) => {
+    const div = el.children[i];
+    if (div && line.tip) div._tipTxt = line.tip;
+  });
+}
+
 // ─── Init ──────────────────────────────────────────────────
 renderPseudocode(-1);
 buildScaleTable();
 updateReduction();
 renderAlgoExplainPanel('greedy', false);
+renderPseudocodeEdu();
+updateGreedyNote();
 
 // Double rAF guarantees the browser has painted and laid out the canvas
 requestAnimationFrame(() => requestAnimationFrame(() => {
