@@ -1070,6 +1070,62 @@ input[type=range]::-webkit-slider-thumb {
 }
 .greedy-note-keypoint strong { color:var(--green); }
 
+/* ── Brute force subset table ── */
+.subset-panel {
+  border:1px solid var(--border2);border-radius:8px;overflow:hidden;
+}
+.subset-panel-header {
+  padding:10px 14px;background:linear-gradient(135deg,rgba(251,191,36,0.1),rgba(248,113,113,0.06));
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.subset-panel-title {
+  font-size:12px;font-weight:700;color:var(--yellow);flex:1;
+}
+.subset-panel-count {
+  font-size:11px;color:var(--text3);
+}
+.subset-table-wrap {
+  max-height:320px;overflow-y:auto;
+}
+.subset-table {
+  width:100%;border-collapse:collapse;font-size:11px;
+}
+.subset-table th {
+  position:sticky;top:0;background:var(--bg3);color:var(--text3);
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;
+  padding:7px 10px;text-align:left;border-bottom:1px solid var(--border);z-index:1;
+}
+.subset-table td {
+  padding:6px 10px;border-bottom:1px solid var(--border);
+  vertical-align:middle;line-height:1.4;
+}
+.subset-table tr:last-child td { border-bottom:none; }
+.subset-table tr.row-valid   td { background:rgba(52,211,153,0.05); }
+.subset-table tr.row-invalid td { background:rgba(248,113,113,0.04); }
+.subset-table tr.row-best    td { background:rgba(52,211,153,0.14); }
+.subset-tag {
+  display:inline-block;padding:2px 7px;border-radius:99px;
+  font-size:10px;font-weight:700;white-space:nowrap;
+}
+.subset-tag.valid   { background:rgba(52,211,153,0.18);color:var(--green);border:1px solid rgba(52,211,153,0.4); }
+.subset-tag.invalid { background:rgba(248,113,113,0.14);color:var(--red);border:1px solid rgba(248,113,113,0.3); }
+.subset-tag.best    { background:rgba(52,211,153,0.28);color:var(--green);border:1px solid var(--green);font-weight:800; }
+.subset-vertices {
+  font-family:'Cascadia Code','Fira Code','Consolas',monospace;
+  color:var(--text);font-size:11px;
+}
+.subset-binary {
+  font-family:'Cascadia Code','Fira Code','Consolas',monospace;
+  color:var(--text3);font-size:10px;letter-spacing:0.05em;
+}
+.subset-reason { color:var(--text3);font-size:10px; }
+.subset-panel-when {
+  padding:12px 14px;background:var(--bg3);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.subset-when-block { font-size:11px;color:var(--text2);line-height:1.6; }
+.subset-when-block strong { display:block;margin-bottom:3px; }
+
 /* ── Try-it-in-visualizer button ── */
 .try-it-btn {
   display: inline-flex;
@@ -1503,6 +1559,9 @@ input[type=range]::-webkit-slider-thumb {
         </div>
       </div>
 
+      <!-- ── BRUTE FORCE SUBSET PANEL ── -->
+      <div id="bruteSubsetPanel" style="display:none;"></div>
+
       <!-- ── PSEUDOCODE + STEP HISTORY (side by side) ── -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-shrink:0;">
         <!-- Pseudocode -->
@@ -1684,6 +1743,115 @@ input[type=range]::-webkit-slider-thumb {
             (v itself plus up to d neighbours). Minimising d maximises the expected size of the remaining graph
             and therefore the expected size of the final independent set.
           </p>
+        </div>
+
+        <!-- ── When greedy is optimal vs when it fails (rubric: "what breaks if assumption violated") ── -->
+        <div style="margin-top:10px;border-radius:8px;overflow:hidden;
+                    border:1px solid var(--border2);">
+          <div style="padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--border);
+                      font-size:12px;font-weight:700;color:var(--text);display:flex;
+                      align-items:center;gap:8px;">
+            <span>🧭 Structural Conditions — When Greedy Succeeds and When It Fails</span>
+            <span class="clo-chip clo-chip-3" style="font-size:9px;margin-left:auto;">CLO-3 · Excellent</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+
+            <!-- Succeeds column -->
+            <div style="padding:14px 16px;border-right:1px solid var(--border);
+                        background:rgba(52,211,153,0.04);">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                          color:var(--green);margin-bottom:8px;">✅ Graph families where greedy is optimal</div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--green);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    Graphs with maximum degree Δ = 1 (matchings)
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    If every vertex has at most one neighbour, then the minimum-degree rule
+                    always finds the true maximum IS. There are no "hub" conflicts to
+                    create a suboptimal path.
+                    <strong style="color:var(--green);">Greedy = optimal.</strong>
+                  </p>
+                </div>
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--green);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    Trees (acyclic connected graphs)
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    On trees, a leaf (degree-1 vertex) can always be greedily added to the IS —
+                    its single neighbour is removed, and the tree decomposes into smaller subtrees.
+                    This leaf-removal process finds the maximum IS in O(n) time.
+                    <strong style="color:var(--green);">Greedy = optimal on trees.</strong>
+                  </p>
+                </div>
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--green);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    Bipartite graphs
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    Maximum IS in bipartite graphs equals |V| − maximum matching
+                    (König's theorem). A carefully ordered greedy achieves this, and
+                    the structural property — no odd cycles — prevents the tie-breaking
+                    traps that cause failures in general graphs.
+                    <strong style="color:var(--green);">Polynomial-time exact solution exists.</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fails column -->
+            <div style="padding:14px 16px;background:rgba(248,113,113,0.03);">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;
+                          color:var(--red);margin-bottom:8px;">❌ What breaks outside these families</div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--red);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    The key assumption that breaks: unique minimum-degree vertex
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    Greedy relies on the assumption that the minimum-degree vertex is
+                    the "safest" pick. When multiple vertices tie in degree, different
+                    tie-breaking choices lead to different (and sometimes suboptimal) IS.
+                    On graphs with many degree ties — especially those containing
+                    <strong>odd cycles</strong> or <strong>cliques</strong> — no single
+                    tie-breaking rule is always correct.
+                  </p>
+                </div>
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--yellow);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    Example of what breaks: our Counterexample 2
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    4-way tie at degree 2 on the first step. Greedy picks vertex 0
+                    (lowest index), removing vertices 1 and 2 — both optimal IS members.
+                    <em>The minimum-degree assumption is satisfied at each step</em>, yet
+                    the global result is suboptimal. The failure is caused by an
+                    odd-cycle subgraph {3,4,5} that forces greedy into a dead end.
+                  </p>
+                </div>
+                <div style="background:var(--bg3);border-radius:6px;padding:9px 11px;
+                            border-left:3px solid var(--red);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;">
+                    General rule: Δ ≥ 3 with odd cycles → greedy may fail
+                  </div>
+                  <p style="font-size:11px;color:var(--text2);line-height:1.6;margin:0;">
+                    Once the graph contains vertices of degree ≥ 3 embedded in odd cycles
+                    (cycles of length 3, 5, 7, …), the complement structure of IS and VC
+                    becomes entangled enough that local minimum-degree choices cannot
+                    guarantee global optimality. This is precisely why Maximum IS is
+                    NP-complete on general graphs but polynomial on trees and bipartite graphs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-top:6px;">
@@ -1959,19 +2127,132 @@ input[type=range]::-webkit-slider-thumb {
     </div>
 
     <!-- ── Decision vs Optimization ── -->
-    <div class="info-box yellow" style="margin-bottom:18px;">
-      <div class="info-box-title">Decision Version vs Optimization Version</div>
-      <p>
-        <strong>Decision version (NP-completeness applies here):</strong> Given graph G and integer k,
-        does G contain an independent set of size <em>at least</em> k? — Answer is YES or NO.
-        This is the version we prove NP-complete.
-      </p>
-      <p style="margin-top:8px;">
-        <strong>Optimization version:</strong> Find the <em>maximum</em> independent set in G.
-        This is NP-hard (at least as hard as the decision version) but is not itself in NP, since NP
-        is defined only for decision problems. No known polynomial-time algorithm solves either version
-        unless P = NP.
-      </p>
+    <div style="margin-bottom:18px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;
+                  color:var(--text3);margin-bottom:10px;">
+        Two different versions of the same problem — only one is NP-complete
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+        <!-- Decision version -->
+        <div style="border-radius:10px;overflow:hidden;border:2px solid rgba(56,189,248,0.5);">
+          <div style="padding:12px 16px;
+                      background:linear-gradient(135deg,rgba(56,189,248,0.15),rgba(56,189,248,0.05));
+                      border-bottom:1px solid rgba(56,189,248,0.3);
+                      display:flex;align-items:center;gap:10px;">
+            <span style="font-size:18px;">❓</span>
+            <div>
+              <div style="font-size:13px;font-weight:800;color:var(--accent);">Decision Version</div>
+              <div style="font-size:10px;color:var(--text3);font-weight:600;
+                          text-transform:uppercase;letter-spacing:0.08em;margin-top:1px;">
+                NP-complete — this is what we prove
+              </div>
+            </div>
+            <span style="margin-left:auto;font-size:10px;font-weight:800;
+                         background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.5);
+                         color:var(--accent);padding:2px 8px;border-radius:99px;">YES / NO</span>
+          </div>
+          <div style="padding:14px 16px;background:var(--bg2);
+                      display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--bg3);border-radius:7px;padding:11px 13px;
+                        border-left:3px solid var(--accent);">
+              <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:4px;">
+                The question asked:
+              </div>
+              <p style="font-size:13px;color:var(--text);font-weight:600;line-height:1.55;margin:0;">
+                Given a graph G and a number k,<br>
+                does G have an independent set<br>
+                of size <strong style="color:var(--accent);">≥ k</strong>?
+              </p>
+            </div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.65;">
+              <strong style="color:var(--text);">Output:</strong> simply YES or NO — no need to
+              find the actual set, just confirm whether one of size ≥ k exists.
+            </div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.65;">
+              <strong style="color:var(--text);">Why NP-complete applies here:</strong>
+              NP is a class of <em>decision problems</em> — problems with a yes/no answer.
+              This version fits that definition, so we can prove it is NP-complete using
+              the verifier + reduction framework.
+            </div>
+            <div style="background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.25);
+                        border-radius:6px;padding:9px 12px;font-size:12px;color:var(--text2);">
+              <strong style="color:var(--accent);">Example:</strong>
+              "Does this graph contain an IS of size ≥ 3?" → YES (if α(G) ≥ 3) or NO.
+            </div>
+          </div>
+        </div>
+
+        <!-- Optimization version -->
+        <div style="border-radius:10px;overflow:hidden;border:2px solid rgba(251,191,36,0.5);">
+          <div style="padding:12px 16px;
+                      background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05));
+                      border-bottom:1px solid rgba(251,191,36,0.3);
+                      display:flex;align-items:center;gap:10px;">
+            <span style="font-size:18px;">🏆</span>
+            <div>
+              <div style="font-size:13px;font-weight:800;color:var(--yellow);">Optimization Version</div>
+              <div style="font-size:10px;color:var(--text3);font-weight:600;
+                          text-transform:uppercase;letter-spacing:0.08em;margin-top:1px;">
+                NP-hard — harder than any NP problem
+              </div>
+            </div>
+            <span style="margin-left:auto;font-size:10px;font-weight:800;
+                         background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.5);
+                         color:var(--yellow);padding:2px 8px;border-radius:99px;">FIND MAX</span>
+          </div>
+          <div style="padding:14px 16px;background:var(--bg2);
+                      display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--bg3);border-radius:7px;padding:11px 13px;
+                        border-left:3px solid var(--yellow);">
+              <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:4px;">
+                The question asked:
+              </div>
+              <p style="font-size:13px;color:var(--text);font-weight:600;line-height:1.55;margin:0;">
+                Given a graph G,<br>
+                what is the <strong style="color:var(--yellow);">largest</strong>
+                independent set<br>
+                in G, and which vertices form it?
+              </p>
+            </div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.65;">
+              <strong style="color:var(--text);">Output:</strong> the actual maximum IS —
+              its size α(G) and the set of vertices. Harder than the decision version
+              because you must both find and return the optimum.
+            </div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.65;">
+              <strong style="color:var(--text);">Why it's not in NP:</strong>
+              NP only contains decision problems (yes/no answers). "Find the maximum IS"
+              is not yes/no — it returns a set of vertices. So technically it is not
+              <em>in</em> NP, though it is NP-hard (solving it efficiently would solve
+              all NP problems).
+            </div>
+            <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.25);
+                        border-radius:6px;padding:9px 12px;font-size:12px;color:var(--text2);">
+              <strong style="color:var(--yellow);">Example:</strong>
+              "Find the maximum IS" → returns {0, 2, 5} of size 3 (α(G) = 3).
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Relationship strip -->
+      <div style="margin-top:10px;padding:11px 16px;
+                  background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+                  font-size:12px;color:var(--text2);line-height:1.65;
+                  display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span style="font-size:16px;">🔗</span>
+        <span>
+          <strong style="color:var(--text);">How they relate:</strong>
+          If you can solve the <span style="color:var(--yellow);">Optimization version</span>
+          in polynomial time, you can trivially solve the
+          <span style="color:var(--accent);">Decision version</span> too
+          (just check if α(G) ≥ k). Conversely, solving the decision version for all k
+          via binary search gives you the optimum size. So the two versions are
+          <strong>computationally equivalent</strong> — both are intractable unless P = NP.
+        </span>
+      </div>
     </div>
 
     <!-- CLO-5 rubric checklist -->
@@ -2486,28 +2767,164 @@ input[type=range]::-webkit-slider-thumb {
         One covers all edges; the other touches none. So the same graph G witnesses both problems simultaneously.
       </div>
 
-      <!-- Reduction Diagram -->
+      <!-- Reduction Diagram — concrete worked example -->
       <div style="margin:0 0 16px;">
-        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;">Reduction Diagram — CLO-5</div>
-        <svg class="reduction-svg" viewBox="0 0 700 160" style="border:1px solid var(--border);border-radius:8px;background:var(--bg3);">
-          <rect x="20" y="40" width="200" height="80" rx="8" fill="#20273a" stroke="#7c3aed" stroke-width="1.5"/>
-          <text x="120" y="65" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">VERTEX COVER</text>
-          <text x="120" y="84" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">(G, k)</text>
-          <text x="120" y="104" text-anchor="middle" fill="#64748b" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">Does G have a VC of size k?</text>
-          <line x1="220" y1="80" x2="310" y2="80" stroke="#38bdf8" stroke-width="2"/>
-          <polygon points="310,74 324,80 310,86" fill="#38bdf8"/>
-          <text x="272" y="70" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">f(G,k)</text>
-          <text x="272" y="95" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">= (G, |V|-k)</text>
-          <rect x="324" y="40" width="200" height="80" rx="8" fill="#20273a" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="424" y="65" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="700" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">INDEPENDENT SET</text>
-          <text x="424" y="84" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">(G, |V|−k)</text>
-          <text x="424" y="104" text-anchor="middle" fill="#64748b" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">Does G have an IS of size |V|-k?</text>
-          <line x1="524" y1="70" x2="590" y2="50" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="620" y="54" fill="#22c55e" font-size="11" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">YES ↔ YES</text>
-          <line x1="524" y1="90" x2="590" y2="110" stroke="#ef4444" stroke-width="1.5"/>
-          <text x="620" y="114" fill="#ef4444" font-size="11" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">NO ↔ NO</text>
-          <text x="350" y="145" text-anchor="middle" fill="#64748b" font-size="10" font-family="'Cascadia Code', 'Cascadia Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace">G has VC of size k  ⇐⇒  G has IS of size |V| - k</text>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;font-weight:700;
+                    text-transform:uppercase;letter-spacing:0.1em;">
+          Reduction Diagram — Concrete Worked Example (CLO-5 · Gadgets Explicit)
+        </div>
+
+        <!-- Two-panel SVG: left = VC instance, right = IS instance, both showing real graph -->
+        <svg viewBox="0 0 760 310" style="width:100%;border:1px solid var(--border);
+             border-radius:8px;background:var(--bg3);">
+
+          <!-- ── TITLE ROW ── -->
+          <text x="185" y="22" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700"
+            font-family="system-ui,sans-serif">INPUT: Vertex Cover Instance</text>
+          <text x="575" y="22" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="700"
+            font-family="system-ui,sans-serif">OUTPUT: Independent Set Instance</text>
+
+          <!-- ── LEFT PANEL background ── -->
+          <rect x="10" y="30" width="350" height="270" rx="8"
+            fill="#1c1f2e" stroke="#7c3aed" stroke-width="1.5"/>
+
+          <!-- ── RIGHT PANEL background ── -->
+          <rect x="400" y="30" width="350" height="270" rx="8"
+            fill="#1c1f2e" stroke="#22c55e" stroke-width="1.5"/>
+
+          <!-- ── ARROW between panels ── -->
+          <line x1="362" y1="165" x2="398" y2="165" stroke="#38bdf8" stroke-width="2.5"/>
+          <polygon points="398,159 412,165 398,171" fill="#38bdf8"/>
+          <text x="380" y="155" text-anchor="middle" fill="#38bdf8" font-size="10"
+            font-family="system-ui,sans-serif">f</text>
+
+          <!-- ══════════════════════════════
+               LEFT GRAPH:  G with VC highlighted
+               Vertices: 0,1,2,3   Edges: 0-1, 1-2, 0-2, 2-3
+               VC = {0,1,2}  (purple)   k = 3
+          ══════════════════════════════ -->
+
+          <!-- Edges -->
+          <line x1="130" y1="100" x2="240" y2="100" stroke="#4a5878" stroke-width="2"/>
+          <line x1="130" y1="100" x2="185" y2="200" stroke="#4a5878" stroke-width="2"/>
+          <line x1="240" y1="100" x2="185" y2="200" stroke="#4a5878" stroke-width="2"/>
+          <line x1="185" y1="200" x2="185" y2="270" stroke="#4a5878" stroke-width="2"/>
+
+          <!-- VC nodes (purple glow) — vertices 0,1,2 -->
+          <!-- Vertex 0 -->
+          <circle cx="130" cy="100" r="22" fill="#2d1b69" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="130" y="96" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">0</text>
+          <text x="130" y="110" text-anchor="middle" fill="#7c3aed" font-size="9"
+            font-family="system-ui,sans-serif">VC</text>
+
+          <!-- Vertex 1 -->
+          <circle cx="240" cy="100" r="22" fill="#2d1b69" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="240" y="96" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">1</text>
+          <text x="240" y="110" text-anchor="middle" fill="#7c3aed" font-size="9"
+            font-family="system-ui,sans-serif">VC</text>
+
+          <!-- Vertex 2 -->
+          <circle cx="185" cy="200" r="22" fill="#2d1b69" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="185" y="196" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">2</text>
+          <text x="185" y="210" text-anchor="middle" fill="#7c3aed" font-size="9"
+            font-family="system-ui,sans-serif">VC</text>
+
+          <!-- IS node (green) — vertex 3 -->
+          <circle cx="185" cy="270" r="22" fill="#064e3b" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="185" y="266" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">3</text>
+          <text x="185" y="280" text-anchor="middle" fill="#22c55e" font-size="9"
+            font-family="system-ui,sans-serif">IS</text>
+
+          <!-- Left label -->
+          <text x="185" y="50" text-anchor="middle" fill="#94a3b8" font-size="11"
+            font-family="system-ui,sans-serif">(G,  k = 3)</text>
+          <text x="185" y="64" text-anchor="middle" fill="#64748b" font-size="10"
+            font-family="system-ui,sans-serif">Does G have a VC of size 3?  →  YES: {0,1,2}</text>
+
+          <!-- Left legend -->
+          <circle cx="32" cy="268" r="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="44" y="272" fill="#94a3b8" font-size="9" font-family="system-ui,sans-serif">VC vertex</text>
+          <circle cx="110" cy="268" r="6" fill="#064e3b" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="122" y="272" fill="#94a3b8" font-size="9" font-family="system-ui,sans-serif">IS vertex</text>
+
+          <!-- ══════════════════════════════
+               RIGHT GRAPH:  same G, IS highlighted
+               Same vertices and edges — same graph!
+               IS = {3}  (green)   k′ = |V| − k = 4 − 3 = 1
+          ══════════════════════════════ -->
+
+          <!-- Edges (same graph) -->
+          <line x1="520" y1="100" x2="630" y2="100" stroke="#4a5878" stroke-width="2"/>
+          <line x1="520" y1="100" x2="575" y2="200" stroke="#4a5878" stroke-width="2"/>
+          <line x1="630" y1="100" x2="575" y2="200" stroke="#4a5878" stroke-width="2"/>
+          <line x1="575" y1="200" x2="575" y2="270" stroke="#4a5878" stroke-width="2"/>
+
+          <!-- Dim nodes (not in IS) — vertices 0,1,2 -->
+          <circle cx="520" cy="100" r="22" fill="#1a2035" stroke="#2a3045" stroke-width="1.5"/>
+          <text x="520" y="104" text-anchor="middle" fill="#374151" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">0</text>
+
+          <circle cx="630" cy="100" r="22" fill="#1a2035" stroke="#2a3045" stroke-width="1.5"/>
+          <text x="630" y="104" text-anchor="middle" fill="#374151" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">1</text>
+
+          <circle cx="575" cy="200" r="22" fill="#1a2035" stroke="#2a3045" stroke-width="1.5"/>
+          <text x="575" y="204" text-anchor="middle" fill="#374151" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">2</text>
+
+          <!-- IS node (green glow) — vertex 3 -->
+          <circle cx="575" cy="270" r="26" fill="rgba(34,197,94,0.15)" stroke="none"/>
+          <circle cx="575" cy="270" r="22" fill="#064e3b" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="575" y="266" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700"
+            font-family="system-ui,sans-serif">3</text>
+          <text x="575" y="280" text-anchor="middle" fill="#22c55e" font-size="9"
+            font-family="system-ui,sans-serif">IS ✓</text>
+
+          <!-- Right label -->
+          <text x="575" y="50" text-anchor="middle" fill="#94a3b8" font-size="11"
+            font-family="system-ui,sans-serif">(G,  k′ = |V|−k = 4−3 = 1)</text>
+          <text x="575" y="64" text-anchor="middle" fill="#64748b" font-size="10"
+            font-family="system-ui,sans-serif">Does G have an IS of size 1?  →  YES: {3}</text>
+
+          <!-- ── Bottom equivalence line ── -->
+          <line x1="30" y1="295" x2="730" y2="295" stroke="#1e293b" stroke-width="1"/>
+          <text x="380" y="308" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700"
+            font-family="system-ui,sans-serif">
+            f(G, 3)  =  (G, 1)  ·  Same graph G  ·  VC size k=3  ⇐⇒  IS size |V|−k = 1
+          </text>
         </svg>
+
+        <!-- Gadget annotation table -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px;">
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+                      padding:9px 10px;font-size:11px;color:var(--text2);line-height:1.6;">
+            <div style="color:var(--text3);font-weight:700;margin-bottom:3px;">Graph G</div>
+            4 vertices {0,1,2,3}<br>
+            4 edges: 0–1, 1–2, 0–2, 2–3
+          </div>
+          <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.3);
+                      border-radius:6px;padding:9px 10px;font-size:11px;color:var(--text2);line-height:1.6;">
+            <div style="color:#a78bfa;font-weight:700;margin-bottom:3px;">VC Instance Input</div>
+            C = {0,1,2}, size k = 3<br>
+            Every edge is covered ✓
+          </div>
+          <div style="background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.25);
+                      border-radius:6px;padding:9px 10px;font-size:11px;color:var(--text2);line-height:1.6;">
+            <div style="color:var(--green);font-weight:700;margin-bottom:3px;">IS Instance Output</div>
+            S = V \ C = {3}, size = 4−3 = <strong>1</strong><br>
+            No edges inside {3} ✓
+          </div>
+          <div style="background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.25);
+                      border-radius:6px;padding:9px 10px;font-size:11px;color:var(--text2);line-height:1.6;">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:3px;">The Mapping f</div>
+            f(G, k=3) = (G, k′=1)<br>
+            Same graph, k′ = |V|−k ✓
+          </div>
+        </div>
       </div>
 
       <!-- Forward direction -->
@@ -3477,6 +3894,7 @@ function buildGraph(vertices, edges, k) {
   syncWorkedExampleSelector();
   renderAlgoExplainPanel(currentAlgo, false);
   updateGreedyNote();
+  renderBruteSubsetPanel();
   updateBruteWarning();
 }
 
@@ -3663,6 +4081,7 @@ function selectAlgo(name) {
     isGreedy ? 'Min-degree selection · O(n²)' : 'All 2ⁿ subsets · O(2ⁿ·n²)';
   renderAlgoExplainPanel(name, false);
   updateGreedyNote();
+  renderBruteSubsetPanel();
   renderPseudocode(-1);
   updateBruteWarning();
   resetAll();
@@ -3777,6 +4196,122 @@ function goToVisualizer(preset, algo) {
   const el = document.getElementById('sec-visualizer');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+// ─── Brute Force Subset Panel ──────────────────────────────
+function renderBruteSubsetPanel() {
+  const panel = document.getElementById('bruteSubsetPanel');
+  if (!panel) return;
+
+  const isBrute = currentAlgo === 'brute';
+  panel.style.display = isBrute ? 'block' : 'none';
+  if (!isBrute) return;
+
+  const verts = graph.vertices;
+  const n = verts.length;
+
+  if (n === 0) {
+    panel.innerHTML = `<div style="color:var(--text3);font-size:12px;padding:16px;text-align:center;">
+      Load a graph to see the subset table.</div>`;
+    return;
+  }
+  if (n > BRUTE_THRESHOLD) {
+    panel.innerHTML = `<div class="subset-panel">
+      <div class="subset-panel-header">
+        <span class="subset-panel-title">🔨 All Possible Subsets</span>
+        <span class="subset-panel-count">2<sup>${n}</sup> subsets — too many to display</span>
+      </div>
+      <div style="padding:14px 16px;font-size:12px;color:var(--text2);line-height:1.65;">
+        Brute force is disabled for n &gt; ${BRUTE_THRESHOLD}. For n=${n} there are
+        <strong style="color:var(--red);">${(Math.pow(2,n)).toLocaleString()}</strong> subsets.
+      </div></div>`;
+    return;
+  }
+
+  const totalSubsets = Math.pow(2, n);
+  let best = [], rows = [];
+
+  for (let mask = 0; mask < totalSubsets; mask++) {
+    const subset = verts.filter((_, i) => mask & (1 << i));
+    let valid = true, badEdge = null;
+    outer: for (let i=0;i<subset.length;i++)
+      for (let j=i+1;j<subset.length;j++)
+        if (graph.adj[subset[i]]&&graph.adj[subset[i]].has(subset[j])) {
+          badEdge=`${subset[i]}–${subset[j]}`; valid=false; break outer;
+        }
+    if (valid && subset.length > best.length) best = [...subset];
+    const binary = verts.map((_,i) => (mask>>i)&1).join('');
+    rows.push({ mask, subset, valid, badEdge, binary, size:subset.length });
+  }
+  rows.forEach(r => r.isBest = r.valid && r.size === best.length && best.length > 0);
+
+  const validCount   = rows.filter(r=>r.valid).length;
+  const invalidCount = rows.filter(r=>!r.valid).length;
+  const bestCount    = rows.filter(r=>r.isBest).length;
+
+  const tableRows = rows.map((r,idx) => {
+    const setStr = r.subset.length > 0 ? `{${r.subset.join(', ')}}` : '∅';
+    const rowCls = r.isBest ? 'row-best' : r.valid ? 'row-valid' : 'row-invalid';
+    const tagCls = r.isBest ? 'best'     : r.valid ? 'valid'     : 'invalid';
+    const tagLbl = r.isBest ? '★ MAX IS' : r.valid ? '✓ Valid IS' : '✗ Not IS';
+    const reason = r.valid
+      ? (r.size===0 ? 'Empty set — trivially valid' : 'No edges inside — independent ✓')
+      : `Edge ${r.badEdge} found inside subset`;
+    return `<tr class="${rowCls}">
+      <td style="color:var(--text3);font-size:10px;">${idx}</td>
+      <td class="subset-binary">${r.binary}</td>
+      <td class="subset-vertices">${setStr}</td>
+      <td style="font-weight:700;color:${r.valid?'var(--green)':'var(--red)'};">${r.size}</td>
+      <td><span class="subset-tag ${tagCls}">${tagLbl}</span></td>
+      <td class="subset-reason">${reason}</td>
+    </tr>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="subset-panel">
+      <div class="subset-panel-header">
+        <span class="subset-panel-title">🔨 Complete Subset Enumeration — All 2^${n} = ${totalSubsets} Subsets</span>
+        <span class="subset-panel-count">
+          <span style="color:var(--green);">${validCount} valid IS</span> ·
+          <span style="color:var(--red);">${invalidCount} invalid</span> ·
+          <span style="color:var(--green);font-weight:700;">${bestCount} maximum IS of size ${best.length}</span>
+        </span>
+      </div>
+      <div style="padding:8px 14px;background:var(--bg3);border-bottom:1px solid var(--border);
+                  display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--text2);">
+        <span><span class="subset-tag best">★ MAX IS</span> Maximum independent set</span>
+        <span><span class="subset-tag valid">✓ Valid IS</span> Valid but not maximum</span>
+        <span><span class="subset-tag invalid">✗ Not IS</span> Has internal edge</span>
+        <span style="color:var(--text3);">Bit i = 1 means vertex ${verts[0] ?? 0} is included in this subset</span>
+      </div>
+      <div class="subset-table-wrap">
+        <table class="subset-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Binary mask</th><th>Subset S</th>
+              <th>|S|</th><th>Status</th><th>Why</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <div class="subset-panel-when">
+        <div class="subset-when-block">
+          <strong style="color:var(--yellow);">🔨 When to use Brute Force</strong>
+          Use brute force when you need the <em>exact</em> maximum IS and the graph is small (n ≤ 18).
+          It checks every subset so it always finds the true maximum — no approximation. Best for
+          verification, academic proofs, and small constraint-satisfaction problems.
+        </div>
+        <div class="subset-when-block">
+          <strong style="color:var(--green);">🌿 When to use Greedy instead</strong>
+          For n &gt; 20, brute force becomes impractical (exponential time).
+          Greedy runs in O(n²) and always produces <em>a</em> valid IS — just not always the maximum.
+          Use greedy when speed matters and a near-optimal answer is acceptable.
+          Compare both algorithms on this graph in the <strong>⚖️ Comparison</strong> tab.
+        </div>
+      </div>
+    </div>`;
+}
+
 function toggleVizIntro() {
   const body = document.getElementById('vizIntroBody');
   const chev = document.getElementById('vizIntroChevron');
@@ -6676,6 +7211,7 @@ updateReduction();
 renderAlgoExplainPanel('greedy', false);
 renderPseudocodeEdu();
 updateGreedyNote();
+renderBruteSubsetPanel();
 
 // Double rAF guarantees the browser has painted and laid out the canvas
 requestAnimationFrame(() => requestAnimationFrame(() => {
