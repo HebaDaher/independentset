@@ -33,7 +33,6 @@ It is a single self-contained `index.html` with no dependencies. Open it in any 
 
 - **Repository:** https://github.com/HebaDaher/independentset
 - **Live demo:** https://hebadaher.github.io/independentset/
-- **Presentation guide:** https://github.com/HebaDaher/text
 - **Author:** [Heba Daher](https://github.com/HebaDaher) · Computer Science, Canadian University Dubai
 
 ## More projects by Heba
