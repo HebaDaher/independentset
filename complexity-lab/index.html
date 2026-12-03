@@ -22,10 +22,37 @@
 button:disabled{opacity:.4;cursor:default}
 @media(max-width:570px){.walk{padding:10px}.twins>div,.twins span{font-size:12px}.twins text{font-size:19px}.walk h2{font-size:24px}#explain p{font-size:15px}.walk .controls button{font-size:14px;padding:8px}.walk .controls{gap:5px}.twins svg{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.twins line{animation:none!important}}
+.primer{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden;margin-bottom:22px}
+#terms{display:flex;flex-wrap:wrap;gap:6px;padding:14px;background:#f0f3ec}
+#terms button{padding:7px 13px;font-size:15px}
+#terms [aria-pressed=true]{background:var(--green);color:white}
+.word{display:grid;grid-template-columns:42% 58%;align-items:stretch}
+#picture{margin:0;grid-template-columns:1fr;border-radius:0}
+#picture svg{max-width:315px}
+#picture .dim{opacity:.18}
+#picture .emphasis{stroke:#ffd383;stroke-width:5}
+.definition{padding:22px;align-self:center}
+.definition h2{margin:6px 0;font-size:30px}
+.definition .result{margin:12px 0}
+.definition .row{margin:14px 0 0}
+.reason{border-left:3px solid #8cc9af;padding:0 0 0 18px;margin:18px 0}
+.reason p{margin:6px 0 16px}
+#logic summary{color:var(--green)}
+#animation,#logic{scroll-margin-top:15px}
+@media(max-width:650px){.word{grid-template-columns:1fr}#picture svg{height:176px}#terms{padding:10px;gap:4px}#terms button{padding:7px 10px}.definition{padding:15px}.definition h2{font-size:25px}}
 </style>
 <header><div><b>Complexity Lab</b><small>BCS 402 / CUD</small></div></header><main><nav aria-label="Lessons"><button id="tab0" aria-pressed="true">P54 · Composites</button><button id="tab1" aria-pressed="false">P28 · Clique → Cover</button></nav>
 <div class="meta" id="meta"></div><h1 id="title"></h1><p class="intro" id="intro"></p>
 <section id="guide" hidden>
+<section class="primer" aria-label="Visual guide to the symbols">
+<div id="terms" role="group" aria-label="Choose a symbol"></div>
+<div class="word">
+<div id="picture" class="twins"><div><b id="whichGraph"></b><div id="termGraph"></div><span id="termLegend"></span></div></div>
+<div class="definition"><div aria-live="polite" id="meaning"></div>
+<div class="row"><button id="lastTerm">← Back</button><button id="moreTerm" class="primary">Next symbol →</button></div></div>
+</div></section>
+<div class="row"><button id="startLesson" class="primary">▶ Play the reduction</button><a href="#logic">Why it works</a> · <a href="#proof">Full proof</a></div>
+<h2 id="animation">Watch the graph change</h2>
 <div class="walk">
 <div class="row" style="justify-content:space-between;margin:0"><span class="tag" id="count"></span><a href="#proof">Go to the proof ↓</a></div>
 <div id="explain" aria-live="polite"></div>
@@ -42,13 +69,35 @@ button:disabled{opacity:.4;cursor:default}
 <details><summary>Why exclude 1 and n? What about 0?</summary><p>Every positive n is divisible by 1 and itself, even a prime such as 17. Those divisors tell us nothing about compositeness. In the usual domain n ≥ 2, precisely one of “prime” and “composite” holds. Both 0 and 1 fall outside these two classes.</p></details>
 <details><summary>How can PRIMES and COMPOSITES both be in P?</summary><p><b>P</b> means a deterministic algorithm can decide the answer in polynomial time without a supplied hint. Pratt gave short certificates for primality in the 1970s. For decades, whether a deterministic polynomial-time decision method existed remained open. Agrawal, Kayal and Saxena announced one in 2002. On n ≥ 2, flipping its yes/no answer decides COMPOSITES.</p><p><b>AKS, in plain language.</b> Primes obey a special expansion rule for powers of polynomials. After preliminary checks, AKS tests this rule for carefully chosen values of a, using modular arithmetic to keep expressions small. Its test has the form (x − a)ⁿ ≡ xⁿ − a modulo n and xʳ − 1. The important result is polynomial time in L. A later variant achieves roughly L⁶ bit operations, up to logarithmic factors.</p><p>Knowing a problem is in NP leaves open whether it is also in P. If a deterministic polynomial-time algorithm were found for any NP-complete problem, it would imply P = NP.</p></details></article>
 <div class="notes"><h2>Check your understanding</h2><div id="quiz0"></div></div><div class="read"><b>Lecture 10 · Read & listen</b><p>Sipser §7.3 · Module 5, slide 2 · P21 (verifier vs solver) · P22 (SAT)</p><div id="refs0"></div></div></section>
-<section id="lesson1" hidden><article class="notes" id="proof">
+<section id="lesson1" hidden>
+<article class="notes" id="logic"><h2>Why the duality works</h2>
+<p>“Duality” here means we can translate a solution in either direction. Read ⇔ as <b>“if and only if.”</b> Both statements must imply each other.</p>
+<div class="result"><b>S is a clique in G ⇔ V ∖ S is a vertex cover in G̅.</b><br>In words, the chosen dots all connect to one another in the original graph exactly when the remaining dots touch every line in the complement.</div>
+<div class="reason">
+<h3>1 · What does “every pair in S” mean?</h3>
+<p>Take S = {A, B, C}. List the pairs AB, AC and BC. All three are edges of G. That is exactly what makes S a clique.</p>
+<h3>2 · What happens to those three pairs?</h3>
+<p>In G̅, each of those lines disappears. The dots remain. With zero edges between its members, S is now an <b>independent set</b>.</p>
+<h3>3 · Where can the remaining lines go?</h3>
+<p>Imagine a line that misses both D and E. Both ends would have to be among A, B and C. We just ruled out all three possible lines there. So every line must touch D or E, sometimes both.</p>
+<h3>4 · Why does that give us a cover?</h3>
+<p>“Outside S” means belonging to V but absent from S. Those vertices are D and E. They touch every edge in G̅, so V ∖ S = {D, E} is a vertex cover.</p>
+</div>
+<details><summary>Ask the class · Could an edge have both endpoints outside S?</summary><p>Yes. DE has both ends outside S, so the cover touches it twice. An edge needs <b>at least one</b> chosen endpoint. A crossing between lines has no effect unless a vertex is marked there.</p></details>
+<details><summary>Ask the class · Can we reverse the argument?</summary><p>Start with the cover {D, E} in G̅. If AB, AC or BC existed there, neither D nor E would touch that edge. Since the cover works, all three lines must be absent. Flip back to G and all three appear, giving the clique {A, B, C}.</p></details>
+<details><summary>Ask the class · Why do we need two different complements?</summary><p><b>G̅</b> changes which pairs have lines. Every dot stays in the drawing. <b>V ∖ S</b> changes which dots we select. The graph stays as drawn. We use the first operation to construct the new problem and the second to explain how its solutions correspond.</p></details>
+</article><article class="notes" id="proof">
 <h2>Prove VERTEX-COVER is NP-complete</h2>
 <p>We need two results. First, we can quickly check a proposed cover. Second, a solver for VERTEX-COVER could solve a known NP-complete problem after a quick translation.</p>
+<details><summary>Read the proof symbols aloud</summary>
+<p><b>H = (V, E)</b> names any graph we want to check. V is its vertex set and E is its edge set. Lowercase u and v stand for any two vertices, and uv means the edge between them.</p>
+<p><b>C ⊆ V</b> means every member of the proposed cover C is a vertex in V. Here C is a set, while the dot labeled C in the drawing is a single vertex. <b>u ∈ C</b> reads “u belongs to the cover.”</p>
+<p><b>|C| ≤ b</b> means “at most b chosen vertices.” <b>|S| ≥ k</b> means “at least k clique members.” <b>⟨G,k⟩</b> is an input consisting of a graph and a target. The function f translates that input into another question.</p>
+<p><b>≤ₚ</b> reads “reduces in polynomial time to.” It tells us which question we start with and which solver we could use. <b>O(n²)</b> here comes from checking pairs of vertices.</p></details>
 <h3>1 · State the decision problem</h3>
 <p>Given a simple undirected graph H = (V, E) and a budget b, is there a set C ⊆ V with |C| ≤ b such that for every edge uv ∈ E, u ∈ C or v ∈ C? The bars |C| count the chosen vertices. A single endpoint is enough.</p>
 <h3>2 · Show VERTEX-COVER ∈ NP</h3>
-<p><b>Certificate.</b> Supply one bit per vertex. A 1 means “in C”. This takes n bits for n vertices in the usual explicit graph representation.</p>
+<p><b>Certificate.</b> Supply one bit per vertex. A 1 means “in C”. This takes n bits for n vertices in the usual explicit graph representation. In the order A, B, C, D, E, the cover {D, E} is written <b>00011</b>.</p>
 <p><b>Verifier.</b> Check that there are exactly n bits and at most b ones. Scan each edge uv. Reject if both endpoint bits are 0. If every edge passes, accept.</p>
 <p>A valid cover gives an accepting certificate. If the verifier accepts, the selected vertices are within budget and touch every edge, so they form a valid cover. With m edges, the scan takes O(n + m) time using an indexed bit array and an edge list. That is polynomial.</p>
 <h3>3 · Show NP-hardness by reducing CLIQUE to VERTEX-COVER</h3>
@@ -76,7 +125,7 @@ const lessons=[
  ['Take the hint','They suggest 7. This is the certificate. Check the bounds first: 7 is bigger than 1 and smaller than 91.','1 < 7 < 91','Certificate d = 7'],
  ['Make equal groups','Divide 91 by 7. You get 13 in each group and nothing left over. Each row below holds 13 dots.','91 ÷ 7 = 13','7 rows · 13 per row · 0 left over'],
  ['Accept the certificate','Multiplying puts the groups back together. The product is exactly 91, so this certificate proves that 91 is composite.','7 × 13 = 91','✓ ACCEPT · 91 ∈ COMPOSITES']]},
- {title:'From clique to vertex cover',meta:'P28 / CLO-4 · Round 2 · 30 pts · Lecture 11',intro:'Can we turn a question about three connected dots into a question about covering every line with two dots? Use Next to follow the proof at your own pace.',diagram:'Graph transformation'}];
+ {title:'From clique to vertex cover',meta:'P28 / CLO-4 · Round 2 · 30 pts · Lecture 11',intro:'How does a triangle in one graph tell us which two dots cover every line in another? Select a symbol to see what it means, or follow the lesson in order.',diagram:'Graph transformation'}];
 const vertices=[...'ABCDEF'], edges=new Set(['AB','AC','BC','AD','BE','CF','DE','EF']);
 const pairs=vertices.flatMap((v,i)=>vertices.slice(i+1).map(w=>v+w));
 const positions=[[120,29],[203,65],[203,143],[120,178],[37,143],[37,65]];
@@ -95,7 +144,7 @@ function render(){const data=lessons[lesson],current=data.steps[step];$('stepno'
  $('play').textContent=running?'Ⅱ Pause':'▶ Play';}
 function clock(){clearTimeout(timer);if(running&&!document.hidden)timer=setTimeout(()=>{step=(step+1)%4;render();clock()},6500*Number($('speed').value))}
 function move(s){running=false;step=s;render();clock()}
-function openLesson(i){lesson=i;step=0;running=i===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];document.querySelector('.lab').hidden=i===1;$('guide').hidden=i===0;playing=false;scheduleGuide();clock();if(i===1)goTo(0,0,!matchMedia('(prefers-reduced-motion: reduce)').matches);else render()}
+function openLesson(i){lesson=i;step=0;running=i===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];document.querySelector('.lab').hidden=i===1;$('guide').hidden=i===0;playing=false;scheduleGuide();clock();if(i===1){showTerm(0);goTo(0)}else render()}
 $('tab0').onclick=()=>openLesson(0);$('tab1').onclick=()=>openLesson(1);$('play').onclick=()=>{running=!running;render();clock()};$('next').onclick=()=>move((step+1)%4);$('back').onclick=()=>move((step+3)%4);$('reset').onclick=()=>move(0);$('speed').onchange=clock;document.addEventListener('visibilitychange',clock);
 function verify(){const ns=$('number').value.trim(),ds=$('divisor').value.trim();let msg,pass=false;
  if(![ns,ds].every(x=>/^\d{1,100}$/.test(x)))msg='Use whole numbers written with digits only (up to 100 digits).';
@@ -140,29 +189,29 @@ const scenes=[
 const points={A:[34,94],B:[140,26],C:[246,94],D:[48,195],E:[232,195]};
 const oldLines=['AB','AC','BC','AD','CE'],newLines=['AE','BD','BE','CD','DE'];
 let phase=0,edgeIndex=0,playing=false,guideTimer;
-function drawSide(right){
- const after=right&&phase>=1;
- const chosen=right&&phase>=3?(phase===5?'D':'DE'):'';
- const trace=right&&phase===4?newLines[edgeIndex]:'';
- const lines=after&&phase>=2?newLines:oldLines;
+function drawSide(right,stage=phase){
+ const after=right&&stage>=1;
+ const chosen=right&&stage>=3?(stage===5?'D':'DE'):'';
+ const trace=right&&stage===4?newLines[edgeIndex]:'';
+ const lines=after&&stage>=2?newLines:oldLines;
  let markup='';
  lines.forEach((pair,i)=>{
   const [[x,y],[u,v]]=[...pair].map(key=>points[key]);
   let style='',delay=0;
   if(!after&&i<3)style='gold';
-  if(right&&phase===1)style='erased';
-  if(right&&phase===2){style='reveal';delay=i*.24}
+  if(right&&stage===1)style='erased';
+  if(right&&stage===2){style='reveal';delay=i*.24}
   if(pair===trace)style='trace';
-  if(right&&phase===5&&!pair.includes('D'))style='fail';
+  if(right&&stage===5&&!pair.includes('D'))style='fail';
   markup+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+style+'" style="animation-delay:'+delay+'s"/>';
  });
  for(const [v,[x,y]] of Object.entries(points)){
   const selected=chosen.includes(v);
-  const cls=selected?'cover':(!right||phase<3)&&'ABC'.includes(v)?'clique':'';
+  const cls=selected?'cover':(!right||stage<3)&&'ABC'.includes(v)?'clique':'';
   markup+='<g class="'+cls+'"><circle cx="'+x+'" cy="'+y+'" r="18"/><text x="'+x+'" y="'+y+'">'+v+'</text></g>';
   if(selected&&trace.includes(v))markup+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="24"/>';
  }
- const desc=right&&phase===1?'Edges removed':lines.join(', ');
+ const desc=right&&stage===1?'Edges removed':lines.join(', ');
  return '<svg viewBox="0 0 280 224" role="img" aria-label="Edges '+desc+'. Selected '+(chosen||'ABC')+'">'+markup+'</svg>';
 }
 function guideRender(){
@@ -207,9 +256,51 @@ $('resetG').onclick=()=>goTo(0);
 $('speedG').onchange=scheduleGuide;
 document.addEventListener('visibilitychange',scheduleGuide);
 
-function route(){openLesson(location.hash==='#clique'||location.hash==='#proof'?1:0)}
+const terms=[
+ ['G','The whole graph','Say “graph G.” A graph is a collection of dots and lines between them. Each dot is a vertex. Each line is an edge.','G = (V, E). V lists the dots and E lists the lines.','Five vertices and five edges','',[]],
+ ['V','All the vertices','A set is a collection of distinct things. The curly braces list its members. V contains every dot in our graph, including any dot with no lines.','V = {A, B, C, D, E}. Read A ∈ V as “A belongs to V.”','Every gold dot belongs to V','ABCDE',[]],
+ ['E','All the edges','The line AB joins A and B. Those two dots are its endpoints. Here lines have no direction, so AB and BA name the same edge.','E = {AB, AC, BC, AD, CE}. The letter E also labels a dot in our drawing.','Gold lines are the edges of G','',oldLines],
+ ['S','The group we choose','S is a name for a subset of V. We choose A, B and C. To test whether they form a clique, check every pair within this group.','S = {A, B, C}. AB, AC and BC all exist, so S is a clique.','Gold shows the clique S','ABC',['AB','AC','BC']],
+ ['n, k','Count the dots','Vertical bars around a set count its members. The number n counts all vertices. The target k tells us how large a clique we want to find.','n = |V| = 5. Here k = 3 and |S| = 3. A larger clique would also satisfy the target.','Three gold dots out of five','ABC',['AB','AC','BC']],
+ ['G̅','The complement graph','Read this as “G bar.” Keep every dot. For each pair of different dots, erase its line if present and add one if absent. Each pair flips exactly once.','AB existed in G, so it disappears. AE was missing, so it appears in G̅.','AE is a new edge in G̅','AE',['AE'],true],
+ ['V ∖ S','The vertices outside S','Say “V minus S.” Start with all five names. Cross A, B and C off the list. D and E are left. The drawing still contains all five dots.','{A, B, C, D, E} ∖ {A, B, C} = {D, E}.','Mint dots are outside S','DE',[],true],
+ ['Cover','Touch every edge','A vertex cover is a group of dots that touches every line. Trace AE and BE to E. Trace BD and CD to D. DE touches both.','The set {D, E} covers all five edges of G̅. A, B and C can stay unselected.','D and E cover every line','DE',newLines,true],
+ ['n − k','The new budget','The cover budget is the maximum number of dots we may choose. From five total dots, leave out the three clique members.','n − k = 5 − 3 = 2. A clique of at least 3 corresponds to a cover of at most 2.','Two selected vertices','DE',[],true]
+];
+let termIndex=0;
+function showTerm(index){
+ termIndex=index;
+ const [symbol,title,explanation,example,legend,dots,lines,complement]=terms[index];
+ $('meaning').innerHTML='<div class="tag">Symbol '+(index+1)+' of '+terms.length+'</div><h2>'+symbol+' · '+title+'</h2><p>'+explanation+'</p><div class="result">'+example+'</div>';
+ $('whichGraph').textContent=complement?'G̅ · Complement':'G · Original';
+ $('termLegend').textContent=legend;
+ const panel=$('termGraph');
+ panel.innerHTML=drawSide(!!complement,complement?3:0);
+ panel.querySelector('svg').setAttribute('aria-label',legend+'. '+example);
+ panel.querySelectorAll('g').forEach(g=>g.setAttribute('class',dots.includes(g.textContent)?(complement?'cover':'clique'):''));
+ panel.querySelectorAll('line').forEach((line,i)=>{
+  const pair=(complement?newLines:oldLines)[i];
+  line.setAttribute('class',lines.includes(pair)?(complement?'trace':'emphasis'):index===1||index===3||index===4?'dim':'');
+ });
+ $('lastTerm').disabled=index===0;
+ $('moreTerm').textContent=index===terms.length-1?'Start animation →':'Next symbol →';
+ [...$('terms').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+}
+terms.forEach(([symbol,title],i)=>{
+ const button=document.createElement('button');
+ button.textContent=symbol;button.setAttribute('aria-label',symbol+' · '+title);
+ button.onclick=()=>showTerm(i);$('terms').append(button);
+});
+function startAnimation(){
+ goTo(0,0,!matchMedia('(prefers-reduced-motion: reduce)').matches);
+ $('animation').scrollIntoView();
+}
+$('lastTerm').onclick=()=>showTerm(termIndex-1);
+$('moreTerm').onclick=()=>termIndex===terms.length-1?startAnimation():showTerm(termIndex+1);
+$('startLesson').onclick=startAnimation;
+function route(){openLesson(['#clique','#logic','#proof'].includes(location.hash)?1:0)}
 $('tab0').onclick=()=>{history.replaceState(null,'','#composites');openLesson(0)};
 $('tab1').onclick=()=>{history.replaceState(null,'','#clique');openLesson(1)};
-window.addEventListener('hashchange',()=>{if(location.hash==='#proof'){playing=false;scheduleGuide();$('playG').textContent='▶ Play';if(!lesson)openLesson(1)}else route()});
+window.addEventListener('hashchange',()=>{if(['#proof','#logic'].includes(location.hash)){playing=false;scheduleGuide();$('playG').textContent='▶ Play';if(!lesson)openLesson(1)}else route()});
 verify();sandbox();route();
 </script></html>
