@@ -86,17 +86,38 @@ body.vc .intro{margin-bottom:8px;max-width:920px}
 @media(max-width:760px){#scene{grid-template-columns:1fr}#canvas{min-height:228px;padding:10px 5px;gap:4px}#canvas svg{max-height:196px}#canvas .arrow{font-size:17px}#canvas .sub,#canvas figcaption{font-size:12px}#canvas .bundle{font-size:15px}#prompt{padding:14px}#prompt h2{font-size:24px;margin:4px 0}#action,#answer{margin-top:8px}#chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px}#chapters button{font-size:12px;padding:6px 1px}#canvas .pair text{font-size:21px}body.vc .intro,.goal{font-size:15px}#movie .controls{padding:8px}#movie .controls button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#canvas *{animation:none!important}}
 @media(max-width:760px){#canvas .bits{gap:3px}#canvas .bits span{padding:4px 5px;font-size:13px}#canvas .arrow{width:15px}#canvas figcaption{font-size:11px}}
+body.vc #meta,body.vc footer{display:none}
+body.vc #title,body.vc #intro{display:inline;font-size:clamp(19px,2.5vw,29px);letter-spacing:-.025em;line-height:1.3}
+body.vc #title{font-family:inherit;font-weight:750}body.vc #title:after{content:" · "}
+body.vc #intro{font-family:Georgia,serif;color:var(--ink)}
+body.vc .goal{font-size:14px;color:#46645b;margin:4px 0 13px}
+#movie #chapters{display:flex;gap:4px;padding:0;background:white}
+#movie #chapters button{padding:0;height:12px;background:#d6e7dd;border-radius:0;border:none}
+#movie #chapters button[aria-current=step]{background:#22a581}
+#movie #scene{display:block;background:#103d39;color:white}
+#movie #prompt{padding:16px 12px 0;text-align:center}
+#movie #frame{font:13px monospace;color:#badbcd}
+#movie #answer{font-size:clamp(21px,3vw,32px);color:white;margin:4px 0 0}
+#movie #canvas{min-height:0;padding:10px 12px;background:none}
+#movie #canvas figure{flex:1;max-width:445px}
+#movie #canvas svg{max-height:clamp(205px,34vh,370px);max-width:100%}
+#movie #canvas .arrow{font-size:32px;margin:0 8px}
+#movie #canvas .sub:empty,#movie figcaption:empty,#movie .bundle:empty{display:none}
+#movie #action{justify-content:center;align-items:center;gap:9px;padding:10px 8px 18px;margin:0}
+#movie #action button{background:#21524c;color:#fff;border:1px solid #578079}
+#movie #action button:hover,#movie #action button[aria-pressed=true]{background:#bdf3d8;color:#113b35}
+#movie #action .meter{width:108px}#movie #action .meter .ok{background:#95f0c3}
+#notesDrawer>details{padding:14px 0}
+#movie .controls{justify-content:center}#movie .controls label{margin-left:6px}
+@media(max-width:650px){#movie #canvas .arrow{font-size:18px;margin:0}#movie #canvas{padding:12px 4px}#movie #action{gap:5px}#movie #action button{font-size:13px;padding:7px}#movie #action .meter{width:74px}#movie #canvas svg{max-height:220px}#movie #canvas .bundle{font-size:14px}#movie .controls label{font-size:13px}#movie #answer{font-size:21px}#movie #canvas:has(.arrow) text{font-size:20px}}
 </style>
 <header><div><b>Complexity Lab</b><small>BCS 402 / CUD</small></div></header><main><nav aria-label="Lessons"><button id="tab0" aria-pressed="true">P54 · Composites</button><button id="tab1" aria-pressed="false">P28 · Clique → Cover</button></nav>
 <div class="meta" id="meta"></div><h1 id="title"></h1><p class="intro" id="intro"></p>
 <section id="guide" hidden>
-<div class="goal"><b>Our goal</b> Prove that VERTEX-COVER is NP-complete.</div>
+<div class="goal">Goal · Prove VERTEX-COVER is NP-complete</div>
 <section id="movie" aria-label="Interactive proof">
 <div id="chapters" aria-label="Lesson steps"></div>
-<div id="scene">
-<div id="canvas"></div>
-<div id="prompt"><span id="frame" class="tag"></span><h2 id="ask"></h2><p id="hint"></p><div id="action"></div><div id="answer" aria-live="polite"></div></div>
-</div>
+<div id="scene"><div id="prompt"><span id="frame"></span><h2 id="answer" aria-live="polite"></h2></div><div id="canvas"></div><div id="action"></div></div>
 <div class="controls"><button id="prevG">← Back</button><button id="nextG" class="primary">Next →</button><button id="playG">▶ Play</button><button id="resetG">Reset</button><label>Speed <select id="speedG"><option value="2">0.5×</option><option selected value="1">1×</option><option value=".5">2×</option></select></label></div>
 </section>
 </section>
@@ -108,7 +129,7 @@ body.vc .intro{margin-bottom:8px;max-width:920px}
 <details><summary>Why exclude 1 and n? What about 0?</summary><p>Every positive n is divisible by 1 and itself, even a prime such as 17. Those divisors tell us nothing about compositeness. In the usual domain n ≥ 2, precisely one of “prime” and “composite” holds. Both 0 and 1 fall outside these two classes.</p></details>
 <details><summary>How can PRIMES and COMPOSITES both be in P?</summary><p><b>P</b> means a deterministic algorithm can decide the answer in polynomial time without a supplied hint. Pratt gave short certificates for primality in the 1970s. For decades, whether a deterministic polynomial-time decision method existed remained open. Agrawal, Kayal and Saxena announced one in 2002. On n ≥ 2, flipping its yes/no answer decides COMPOSITES.</p><p><b>AKS, in plain language.</b> Primes obey a special expansion rule for powers of polynomials. After preliminary checks, AKS tests this rule for carefully chosen values of a, using modular arithmetic to keep expressions small. Its test has the form (x − a)ⁿ ≡ xⁿ − a modulo n and xʳ − 1. The important result is polynomial time in L. A later variant achieves roughly L⁶ bit operations, up to logarithmic factors.</p><p>Knowing a problem is in NP leaves open whether it is also in P. If a deterministic polynomial-time algorithm were found for any NP-complete problem, it would imply P = NP.</p></details></article>
 <div class="notes"><h2>Check your understanding</h2><div id="quiz0"></div></div><div class="read"><b>Lecture 10 · Read & listen</b><p>Sipser §7.3 · Module 5, slide 2 · P21 (verifier vs solver) · P22 (SAT)</p><div id="refs0"></div></div></section>
-<section id="lesson1" hidden><details id="dictionary"><summary>Visual dictionary · G, V, S, G̅ and V ∖ S</summary><section class="primer" aria-label="Visual guide to the symbols">
+<section id="lesson1" hidden><details id="notesDrawer"><summary>Teacher notes</summary><details id="dictionary"><summary>Visual dictionary · G, V, S, G̅ and V ∖ S</summary><section class="primer" aria-label="Visual guide to the symbols">
 <div id="terms" role="group" aria-label="Choose a symbol"></div>
 <div class="word">
 <div id="picture" class="twins"><div><b id="whichGraph"></b><div id="termGraph"></div><span id="termLegend"></span></div></div>
@@ -166,7 +187,7 @@ body.vc .intro{margin-bottom:8px;max-width:920px}
 </details>
 <details id="review"><summary>Quiz and further reading</summary><article class="notes"><h2>Exam reminders</h2><p>3SAT ≤ₚ CLIQUE ≤ₚ VERTEX-COVER ≤ₚ HAMPATH ≤ₚ SUBSET-SUM. Each arrow translates a question on the left into one on the right. Here we proved the second arrow.</p><details><summary>Which mistakes should I watch for?</summary><p>Keep the same vertices when complementing a graph. Flip each distinct pair once. Use n − k for the budget. Finally, inspect edges individually: a cover may leave some vertices unselected, and a single missed edge makes the proposed cover fail.</p></details></article>
 <div class="notes"><h2>Check your understanding</h2><div id="quiz1"></div></div><div class="read"><b>Lecture 11 · Read & listen</b><p>Sipser, Theorem 7.44 · Module 5, slide 5 · P27 (3SAT → CLIQUE) · P31 (3-COLOR)</p><div id="refs1"></div></div></details>
-</section></main><footer><small>BCS 402 · Computability & Complexity · Dr. Arash Kermani · Canadian University Dubai</small></footer>
+</details></section></main><footer><small>BCS 402 · Computability & Complexity · Dr. Arash Kermani · Canadian University Dubai</small></footer>
 <script>
 const $=id=>document.getElementById(id);
 const lessons=[
@@ -175,7 +196,7 @@ const lessons=[
  ['Take the hint','They suggest 7. This is the certificate. Check the bounds first: 7 is bigger than 1 and smaller than 91.','1 < 7 < 91','Certificate d = 7'],
  ['Make equal groups','Divide 91 by 7. You get 13 in each group and nothing left over. Each row below holds 13 dots.','91 ÷ 7 = 13','7 rows · 13 per row · 0 left over'],
  ['Accept the certificate','Multiplying puts the groups back together. The product is exactly 91, so this certificate proves that 91 is composite.','7 × 13 = 91','✓ ACCEPT · 91 ∈ COMPOSITES']]},
- {title:'What is a vertex cover?',meta:'P28 · CLIQUE → VERTEX-COVER',intro:'A vertex cover is a set of dots (vertices) that touches every line (edge) at one or both ends.',diagram:'Graph transformation'}];
+ {title:'Vertex cover',meta:'P28 · CLIQUE → VERTEX-COVER',intro:'Pick dots that touch every edge.',diagram:'Graph transformation'}];
 const vertices=[...'ABCDEF'], edges=new Set(['AB','AC','BC','AD','BE','CF','DE','EF']);
 const pairs=vertices.flatMap((v,i)=>vertices.slice(i+1).map(w=>v+w));
 const positions=[[120,29],[203,65],[203,143],[120,178],[37,143],[37,65]];
@@ -194,7 +215,7 @@ function render(){const data=lessons[lesson],current=data.steps[step];$('stepno'
  $('play').textContent=running?'Ⅱ Pause':'▶ Play';}
 function clock(){clearTimeout(timer);if(running&&!document.hidden)timer=setTimeout(()=>{step=(step+1)%4;render();clock()},6500*Number($('speed').value))}
 function move(s){running=false;step=s;render();clock()}
-function openLesson(i){lesson=i;step=0;running=i===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];document.querySelector('.lab').hidden=i===1;$('guide').hidden=i===0;document.body.classList.toggle('vc',i===1);pauseMovie();clock();if(i===1){showTerm(0);jumpTo(0)}else render()}
+function openLesson(i){lesson=i;step=0;running=i===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];document.querySelector('.lab').hidden=i===1;$('guide').hidden=i===0;document.body.classList.toggle('vc',i===1);pauseMovie();clock();if(i===1){$('notesDrawer').open=false;showTerm(0);jumpTo(0)}else render()}
 $('tab0').onclick=()=>openLesson(0);$('tab1').onclick=()=>openLesson(1);$('play').onclick=()=>{running=!running;render();clock()};$('next').onclick=()=>move((step+1)%4);$('back').onclick=()=>move((step+3)%4);$('reset').onclick=()=>move(0);$('speed').onchange=clock;document.addEventListener('visibilitychange',clock);
 function verify(){const ns=$('number').value.trim(),ds=$('divisor').value.trim();let msg,pass=false;
  if(![ns,ds].every(x=>/^\d{1,100}$/.test(x)))msg='Use whole numbers written with digits only (up to 100 digits).';
@@ -231,17 +252,8 @@ const points={A:[34,94],B:[140,26],C:[246,94],D:[48,195],E:[232,195]};
 const oldLines=['AB','AC','BC','AD','CE'],newLines=['AE','BD','BE','CD','DE'];
 const names=Object.keys(points);
 const allPairs=names.flatMap((v,i)=>names.slice(i+1).map(w=>v+w));
-const chapters=[
- ['Cover','Can you cover all five lines?','Tap dots to select or remove them. Cover every dashed line using at most two dots.'],
- ['Check','How fast can we check?','Each 1 marks a chosen dot. Count the ones, then check each line for a selected end.'],
- ['Clique','Find three mutual friends','A clique connects every pair in the group. Pick three dots in the original graph G.'],
- ['Flip','Keep the dots. Flip the lines.','G̅ means “G bar.” Every line in G disappears. Every missing line appears. Try a pair.'],
- ['Forward','Which dots are left?','S is the gold clique. Its three lines disappear in G̅. Every remaining line must touch D or E.'],
- ['Reverse','Can we go backward?','Start with a cover in G̅. No line can join two unselected dots. Flip back and they all connect.'],
- ['Time','How many pairs do we flip?','Check each distinct pair once. We can build G̅ and set the budget to n − k before finding any clique.'],
- ['Proof','Why NP-complete?','Checking a cover is fast, so the problem is in NP. Reducing the known NP-complete problem CLIQUE to it proves NP-hardness.']
-];
-let page=0,playing=false,guideTimer,beatTimer,demoTimer,beat=0,marked=new Set(),picked='',size=5;
+const chapters=['Cover','Verifier','Clique','Complement','Forward','Reverse','Time','Proof'];
+let page=0,playing=false,guideTimer,beatTimer,demoTimer,restoreTimer,beat=0,marked=new Set(),picked='',size=5;
 const touches=(e,set)=>[...e].some(v=>set.has(v));
 function picture(lines,options={}){
  const {gold='',mint='',live=false,focus='',draw=false,vanish=false,miss=[],glow='',dim=false}=options;
@@ -288,70 +300,78 @@ function frame(){
  const outside=names.filter(v=>!marked.has(v)).join('');
  const missed=newLines.filter(e=>!touches(e,marked));
  const hits=5-missed.length;
- const [,title,hint]=chapters[page];
- $('ask').textContent=title;$('hint').textContent=hint;
- $('frame').textContent='Step '+(page+1)+' / 8';
+ $('frame').textContent=(page+1)+' / 8';
  $('action').replaceChildren();
  let view='',answer='';
  if(page===0){
-  view=figure('5 dots · 5 lines',picture(newLines,{mint:selected,live:true,miss:missed,glow:selected==='D'?'E':''}),'Solid = covered   ·   Dashed = missed');
-  $('action').innerHTML='<div class="meter">'+newLines.map(e=>'<i class="'+(touches(e,marked)?'ok':'')+'"></i>').join('')+'</div><b>'+hits+'/5 edges covered · '+selected.length+'/2 dots used</b>';
-  answer=selected.length>2?'Over budget. Remove a dot.':missed.length?'Still uncovered: '+missed.join(', ')+'.':'✓ Every edge is covered. You found a vertex cover!';
-  action('Show a cover',()=>{marked=new Set('DE');frame()});
+  view=figure('',picture(newLines,{mint:selected,live:true,miss:missed,glow:selected==='D'?'E':''}),'');
+  $('action').innerHTML='<div class="meter" aria-label="'+hits+' edges covered">'+newLines.map(e=>'<i class="'+(touches(e,marked)?'ok':'')+'"></i>').join('')+'</div><b>'+hits+'/5 edges</b>';
+  answer=selected.length>2?'Remove a dot. Limit: 2.':missed.length?(selected.length===1?'Tap one more dot.':selected.length===2?'Try a different pair.':'Pick two dots.'):'✓ Two dots cover every edge!';
+  action('Show me',()=>{marked=new Set('DE');frame()});
   action('Clear',()=>{marked.clear();frame()});
  }else if(page===1){
   const edge=newLines[beat];
-  view=figure('Certificate · D and E',picture(newLines,{mint:'DE',focus:edge,glow:edge?[...edge].filter(v=>'DE'.includes(v)).join(''):''}),chips('','DE',true));
+  view=figure('',picture(newLines,{mint:'DE',focus:edge,glow:edge?[...edge].filter(v=>'DE'.includes(v)).join(''):''}),chips('','DE',true));
   newLines.forEach((e,i)=>action((i<beat?'✓ ':'')+e,()=>{beat=i;frame()},i===beat));
   action('Scan all',()=>{beat=0;frame();runScan()});
-  answer=edge?edge+' touches '+[...edge].filter(v=>'DE'.includes(v)).join(' and ')+'. ✓':'✓ In NP. Checking n bits and m edges takes O(n + m) time.';
+  answer=edge?'Check '+edge+' → '+[...edge].filter(v=>'DE'.includes(v)).join(' + ')+' ✓':'✓ In NP · O(n + m)';
  }else if(page===2){
   const groupPairs=allPairs.filter(e=>[...e].every(v=>marked.has(v)));
   const missing=groupPairs.filter(e=>!oldLines.includes(e));
-  view=figure('G · Original graph',picture(oldLines,{gold:selected,live:true,dim:true,draw:true}),'S = { '+[...selected].join(', ')+' }');
-  answer=selected.length!==3?'Choose exactly three dots.':missing.length?'Missing '+missing.join(', ')+'. Try a different group.':'✓ AB, AC and BC all exist. S is a 3-clique.';
+  view=figure('',picture(oldLines,{gold:selected,live:true,dim:true,draw:true,glow:selected==="AB"?"C":""}),'S = { '+[...selected].join(', ')+' }');
+  answer=selected.length>3?'Keep just three dots.':selected.length<3?'Find a triangle.':missing.length?'Missing '+missing[0]+'. Try again.':'✓ A triangle is a 3-clique.';
   action('Show triangle',()=>{marked=new Set('ABC');frame()});action('Clear',()=>{marked.clear();frame()});
  }else if(page===3){
-  view=twins(figure('G · Before',picture(oldLines,{focus:picked}),'5 vertices'),figure('G̅ · After',picture(newLines,{focus:picked,draw:!picked,vanish:!picked}),'Same 5 vertices'),picked?picked+(oldLines.includes(picked)?'   ✓  →  absent':'   absent  →  ✓'):'Same pair · opposite answer');
+  view=twins(figure('G · Before',picture(oldLines,{focus:picked}),''),figure('G̅ · After',picture(newLines,{focus:picked,draw:!picked,vanish:!picked}),''),picked?picked+(oldLines.includes(picked)?'   ✓  →  absent':'   absent  →  ✓'):'');
   for(const e of ['AB','AE','DE','AC'])action(e,()=>{picked=e;frame()},e===picked);
   action('Replay flip',()=>{picked='';frame()});
-  answer=picked?(oldLines.includes(picked)?'The gold edge disappears on the right.':'The gold edge appears on the right.'):'Each pair appears on exactly one side.';
+  answer=picked?picked+(oldLines.includes(picked)?' disappears.':' appears.'):'Flip every edge. Keep every dot.';
  }else if(page===4){
   view=twins(figure('G · Clique S',picture(oldLines,{gold:'ABC',dim:true}),chips('ABC','')),figure('G̅ · Cover V ∖ S',picture(newLines,{mint:'DE',draw:!picked,focus:picked,glow:[...picked].filter(v=>'DE'.includes(v)).join('')}),chips('','DE')),'n − k = 5 − 3 = 2');
   newLines.forEach(e=>action(e,()=>{picked=e;frame()},picked===e));
-  answer=picked?picked+' is covered by '+[...picked].filter(v=>'DE'.includes(v)).join(' and ')+'.':'V means all dots. V ∖ S means the dots outside S.';
+  answer=picked?picked+' → '+[...picked].filter(v=>'DE'.includes(v)).join(' + ')+' ✓':'The other two dots cover every edge.';
  }else if(page===5){
-  view=twins(figure('G̅ · Cover',picture(newLines,{mint:selected,miss:missed,live:true}),'Chosen: '+(selected||'none')),figure('G · Dots left over',picture(oldLines,{gold:outside,dim:true,draw:true}),'Left: '+(outside||'none')),missed.length?'Missed '+missed[0]+' → missing clique edge':'Cover of '+selected.length+' → clique of '+outside.length);
+  view=twins(figure('G̅ · Cover',picture(newLines,{mint:selected,miss:missed,live:true}),''),figure('G · Remaining dots',picture(oldLines,{gold:outside,dim:true,draw:true}),''),missed.length?missed[0]+' ✗':selected.length+' → '+outside.length);
   action('Remove E',()=>{marked=new Set('D');frame()});action('Restore D and E',()=>{marked=new Set('DE');frame()});
-  answer=missed.length?'A dashed line lies inside the leftover group. It blocks the clique.':'Try removing E on the left. Watch what breaks.';
+  answer=missed.length?'Missed edge → no clique.':'Remove the cover. A clique remains in G.';
  }else if(page===6){
   const dots=Array.from({length:size},(_,i)=>[140+95*Math.sin(i*2*Math.PI/size),112-91*Math.cos(i*2*Math.PI/size)]);
   const count=size*(size-1)/2;
   let lines='',i=0;
   dots.forEach(([x,y],j)=>dots.slice(j+1).forEach(([u,v])=>{lines+='<line class="draw" style="--wait:'+i++*.07+'s" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>'}));
-  view=figure('All possible pairs','<svg viewBox="0 0 280 224" aria-label="'+count+' pairs">'+lines+dots.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10"/>').join('')+'</svg>',size+' × '+(size-1)+' ÷ 2 = '+count+' pairs');
+  view=figure('','<svg viewBox="0 0 280 224" aria-label="'+count+' pairs">'+lines+dots.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10"/>').join('')+'</svg>',size+' × '+(size-1)+' ÷ 2 = '+count+' pairs');
   for(const n of [4,5,6,8])action(n+' dots',()=>{size=n;frame()},size===n);
-  answer='n(n − 1)/2 pair checks → O(n²) time.';
+  answer='Check each pair once → O(n²).';
  }else{
   view=twins(figure('CLIQUE',picture(oldLines,{gold:'ABC',draw:true,dim:true}),'At least k'),figure('VERTEX-COVER',picture(newLines,{mint:'DE',draw:true}),'At most n − k'),'In NP + NP-hard = NP-complete');
-  answer='Both directions preserve the answer. The translation takes O(n²) time.';
-  action('In NP ✓',()=>jumpTo(1));action('Both directions ⇄',()=>jumpTo(4));action('O(n²) ✓',()=>jumpTo(6));
+  answer='CLIQUE ≤ₚ VERTEX-COVER';
+  action('Check ✓',()=>jumpTo(1));action('⇄ Both directions',()=>jumpTo(4));action('O(n²)',()=>jumpTo(6));
  }
  $('canvas').innerHTML=view;$('answer').textContent=answer;
- $('prevG').disabled=page===0;$('nextG').textContent=page===7?'Full proof ↓':'Next →';
+ $('prevG').disabled=page===0;$('nextG').textContent=page===7?'Replay ↻':'Next →';
  [...$('chapters').children].forEach((b,i)=>b.setAttribute('aria-current',i===page?'step':'false'));
 }
 function pauseMovie(){
- playing=false;clearTimeout(demoTimer);clearTimeout(guideTimer);clearTimeout(beatTimer);$('playG').textContent='▶ Play';
+ playing=false;clearTimeout(demoTimer);clearTimeout(restoreTimer);clearTimeout(guideTimer);clearTimeout(beatTimer);$('playG').textContent='▶ Play';
 }
 function runScan(){
  clearTimeout(beatTimer);
  if(page===1&&beat<5&&!document.hidden)beatTimer=setTimeout(()=>{beat++;frame();runScan()},880*Number($('speedG').value));
 }
 function scheduleGuide(){
- clearTimeout(guideTimer);clearTimeout(demoTimer);
+ clearTimeout(guideTimer);clearTimeout(demoTimer);clearTimeout(restoreTimer);
  if(playing&&(page===0||page===2)){
   demoTimer=setTimeout(()=>{marked=new Set(page===0?'DE':'ABC');frame()},3000*Number($('speedG').value));
+ }
+ if(playing&&[4,5,6].includes(page)){
+  const change=(second)=>{
+   if(page===4)picked=second?'BD':'AE';
+   if(page===5)marked=new Set(second?'DE':'D');
+   if(page===6)size=second?8:6;
+   frame();
+  };
+  demoTimer=setTimeout(()=>change(false),2200*Number($('speedG').value));
+  restoreTimer=setTimeout(()=>change(true),4500*Number($('speedG').value));
  }
  if(playing&&!document.hidden)guideTimer=setTimeout(()=>{if(page===7)pauseMovie();else jumpTo(page+1,true)},7300*Number($('speedG').value));
 }
@@ -368,8 +388,10 @@ function chooseDot(e){
 }
 $('canvas').onclick=chooseDot;
 $('canvas').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();chooseDot(e)}};
-chapters.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>jumpTo(i);$('chapters').append(b)});
-$('nextG').onclick=()=>{if(page===7){pauseMovie();$('proof').open=true;$('proof').scrollIntoView()}else jumpTo(page+1)};
+chapters.forEach((name,i)=>{
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.onclick=()=>jumpTo(i);$('chapters').append(b)
+});
+$('nextG').onclick=()=>{jumpTo((page+1)%8)};
 $('prevG').onclick=()=>jumpTo(Math.max(0,page-1));
 $('resetG').onclick=()=>jumpTo(0);
 $('playG').onclick=()=>{if(playing)pauseMovie();else{playing=true;$('playG').textContent='Ⅱ Pause';if(page===1)runScan();scheduleGuide()}};
@@ -410,14 +432,14 @@ terms.forEach(([symbol,title],i)=>{
  button.textContent=symbol;button.setAttribute('aria-label',symbol+' · '+title);
  button.onclick=()=>showTerm(i);$('terms').append(button);
 });
-function startAnimation(){jumpTo(3);$('movie').scrollIntoView()}
+function startAnimation(){$('notesDrawer').open=false;jumpTo(3);$('movie').scrollIntoView()}
 $('lastTerm').onclick=()=>showTerm(termIndex-1);
 $('moreTerm').onclick=()=>termIndex===terms.length-1?startAnimation():showTerm(termIndex+1);
 
 function route(){
  const target=location.hash.slice(1);
  openLesson(['clique','logic','proof'].includes(target)?1:0);
- if(['logic','proof'].includes(target)){$(target).open=true;$(target).scrollIntoView()}
+ if(['logic','proof'].includes(target)){$('notesDrawer').open=true;$(target).open=true;$(target).scrollIntoView()}
 }
 $('tab0').onclick=()=>{history.replaceState(null,'','#composites');openLesson(0)};
 $('tab1').onclick=()=>{history.replaceState(null,'','#clique');openLesson(1)};
