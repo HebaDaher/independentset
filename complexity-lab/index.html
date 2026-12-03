@@ -1,9 +1,39 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Complexity Lab · BCS 402</title>
 <style>
 :root{--ink:#192d2b;--green:#075c50;--mint:#beeacf;--line:#d2d9d0;--paper:#faf9f4;--rust:#9e452c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}main,header>div,footer{max-width:1150px;margin:auto;padding:0 clamp(16px,4vw,52px)}header{border-bottom:1px solid var(--line);background:#eeefe7}header>div{display:flex;align-items:center;justify-content:space-between;min-height:62px}header b{font-size:20px;letter-spacing:-.8px}header b:before{content:"∴";display:inline-grid;place-items:center;background:var(--green);color:white;border-radius:7px;width:32px;height:32px;margin-right:10px}small,.meta,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em}.meta,.tag{color:var(--green);text-transform:uppercase}nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:30px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 14px;font-weight:600}button:hover{border-color:var(--green);background:#edf5ed}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bc651f;outline-offset:3px}nav button{border:0;border-radius:0;background:none;padding:15px 0;color:#4c5c56}nav button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -3px var(--green)}h1,h2,h3,p{margin:0}h1,h2,.equation{font-family:"Instrument Serif",Georgia,serif;font-weight:500;letter-spacing:-.045em}h1{font-size:clamp(38px,5.3vw,66px);line-height:1.08;margin:7px 0 10px}h2{font-size:32px;line-height:1.18;margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}.intro{max-width:740px;font-size:18px;color:#495952;margin-bottom:23px}.lab{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.stage{color:#f4f7eb;background-color:#133d38;background-image:radial-gradient(#42635c 1px,transparent 1px);background-size:17px 17px;padding:20px;min-height:300px;display:flex;flex-direction:column}.stage .tag{color:#c2e7cf}.visual{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}.equation{font-size:clamp(36px,5vw,64px);line-height:1.1;color:#eaffdf}.stage aside{font:14px ui-monospace,monospace;color:#c4e8d4;margin:12px;text-align:center}.coach{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.coach h2{margin:10px 0}.coach p{min-height:3em}.track{display:flex;gap:5px;width:100%;margin-top:22px}.track i{height:5px;flex:1;background:#e2e8de;border-radius:5px}.track i.on{background:#23836c}.controls,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 16px;background:#f3f5ee}.primary,.primary:hover{background:var(--green);color:white}.controls label{margin-left:auto}select,input{border:1px solid #aebbb3;background:white;border-radius:6px;padding:7px}.controls select{font-size:14px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.box,.notes{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.box h2,.notes h2{font-size:28px}.box>p,.notes p{margin:8px 0}.box label{display:grid;font-size:14px;font-weight:600}input{width:118px}.row{margin:14px 0}.result{background:#ecf4ea;padding:12px;border-radius:7px}.bad{background:#fbece4;color:#73361e}.notes{margin:18px 0}details{padding:11px 0;border-bottom:1px solid var(--line)}details:last-child{border:0}summary{cursor:pointer;font-weight:650}.read{font-size:14px;margin:22px 0}a{color:var(--green)}footer{padding-top:15px;padding-bottom:28px;border-top:1px solid var(--line);color:#56655d}.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:14px auto 3px;width:min(92%,252px)}.dots i{aspect-ratio:1;background:#bef0cb;border-radius:45%;animation:appear .35s both;animation-delay:calc(var(--r)*80ms)}svg{width:100%;height:210px;display:block}svg line{stroke:#91b3a8;stroke-width:2.4}svg line.hot{stroke:#e7bc77;stroke-width:4}svg line.fail{stroke:#ff8d6f;stroke-width:5;stroke-dasharray:6 3}svg circle{fill:#214a43;stroke:#b2cdbd;stroke-width:2}svg .sel circle{fill:#f2c780;stroke:#ffdf9f}svg text{fill:white;text-anchor:middle;dominant-baseline:central;font:bold 16px system-ui}svg .sel text{fill:#24362b}svg g[role=button]{cursor:pointer}svg g:focus circle{stroke:white;stroke-width:5}.board{border-radius:9px;background:#163e38;margin-top:12px}.board svg{height:178px}.choice[aria-pressed=true]{background:#f5d7a4}.pop{animation:appear .35s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}[hidden]{display:none!important}.small{font-size:14px;color:#485b52}.read a{display:inline-block;margin-right:8px}.quiz button{margin:3px}.quiz p{margin:10px 0}.quiz output{display:block;font-weight:600}.quiz{margin-bottom:16px}@media(max-width:720px){.lab,.lower{grid-template-columns:1fr}.stage{min-height:245px}.coach p{min-height:0}.track{margin-top:12px}nav{gap:16px}nav button{font-size:14px}.controls label{margin-left:0}header small{font-size:10px}.lower{gap:12px}.controls{gap:5px}.controls button{padding:7px 10px}}@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
-.result{overflow-wrap:anywhere}.stage line{stroke-dasharray:220;animation:draw .8s ease both}@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.stage line{animation:none}}</style>
+.result{overflow-wrap:anywhere}.stage line{stroke-dasharray:220;animation:draw .8s ease both}@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.stage line{animation:none}}.walk{border:1px solid var(--line);background:white;border-radius:16px;padding:18px;overflow:hidden}
+.walk h2{font-size:28px;margin:6px 0}.walk a{font-size:14px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#50706a;border-radius:12px;overflow:hidden;margin:14px 0 0}
+.twins>div{background:#133d38;color:#fff;text-align:center;padding:12px 0;font-size:15px}
+.twins span{color:#d7eedf;font-size:14px}
+.twins svg{height:auto;width:min(100%,310px);margin:auto}
+.twins .clique circle{fill:#ffcf77;stroke:#ffdf98}.twins .cover circle{fill:#81ecd2;stroke:#ccfff2}.twins .cover text,.twins .clique text{fill:#132d27}
+.twins line.gold{stroke:#ffcf77;stroke-width:4}.twins line.trace{stroke:#97ffe4;stroke-width:5}
+.twins line.reveal{stroke-dasharray:280;animation:drawEdge .65s ease-out both}
+.twins line.ghost{stroke:#ffd689;stroke-dasharray:5 6;opacity:.6}.twins line.erased{stroke:#ffd689;animation:erase 1.3s forwards;opacity:0}
+.twins .ring{fill:none;stroke:white;stroke-width:2.5}
+@keyframes drawEdge{from{stroke-dashoffset:280}to{stroke-dashoffset:0}}
+@keyframes erase{from{opacity:1}to{opacity:0}}
+#inspect{padding:12px;background:#eef4ec;border-radius:0 0 10px 10px;min-height:56px}
+#inspect button,#jump button{font-size:14px;padding:6px 10px}
+#inspect .row{margin:0 0 8px}#jump button[aria-current=step],#inspect button[aria-pressed=true]{background:#09574c;color:white}
+.walk .controls{background:white;padding:14px 0 0;margin-top:10px}
+#proof{scroll-margin-top:12px}#proof h3{margin:20px 0 5px;color:var(--green)}#proof .result{margin-top:14px}
+button:disabled{opacity:.4;cursor:default}
+@media(max-width:570px){.walk{padding:10px}.twins>div,.twins span{font-size:12px}.twins text{font-size:19px}.walk h2{font-size:24px}#explain p{font-size:15px}.walk .controls button{font-size:14px;padding:8px}.walk .controls{gap:5px}.twins svg{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.twins line{animation:none!important}}
+</style>
 <header><div><b>Complexity Lab</b><small>BCS 402 / CUD</small></div></header><main><nav aria-label="Lessons"><button id="tab0" aria-pressed="true">P54 · Composites</button><button id="tab1" aria-pressed="false">P28 · Clique → Cover</button></nav>
 <div class="meta" id="meta"></div><h1 id="title"></h1><p class="intro" id="intro"></p>
+<section id="guide" hidden>
+<div class="walk">
+<div class="row" style="justify-content:space-between;margin:0"><span class="tag" id="count"></span><a href="#proof">Go to the proof ↓</a></div>
+<div id="explain" aria-live="polite"></div>
+<div class="twins"><div><b>G · Original</b><div id="left"></div><span id="leftKey"></span></div><div><b>G̅ · Complement</b><div id="right"></div><span id="rightKey"></span></div></div>
+<div id="inspect"></div>
+<div class="controls"><button id="prevG">← Back</button><button class="primary" id="nextG">Next →</button><button id="playG">▶ Play</button><button id="resetG">Reset</button><label>Speed <select id="speedG"><option value="2">0.5×</option><option selected value="1">1×</option><option value=".5">2×</option></select></label></div></div>
+<div class="row" id="jump"></div>
+</section>
 <section class="lab" aria-label="Guided animation"><div class="stage"><span class="tag" id="diagram"></span><div class="visual" id="visual"></div></div><div class="coach"><span class="tag" id="stepno"></span><h2 id="heading"></h2><p id="caption"></p><div class="track" id="track" aria-hidden="true"></div></div><div class="controls"><button class="primary" id="play"></button><button id="back">← Back</button><button id="next">Step →</button><button id="reset">Reset</button><label>Speed <select id="speed"><option value="2">0.5×</option><option value="1" selected>1×</option><option value=".5">2×</option></select></label></div></section>
 <section id="lesson0"><div class="lower"><article class="box"><h2>Try a certificate</h2><p>Someone claims that <i>n</i> is composite. Enter the divisor they give you and check their claim.</p><form id="verify"><div class="row"><label>Number n<input id="number" value="91" inputmode="numeric" maxlength="100" required></label><label>Divisor d<input id="divisor" value="7" inputmode="numeric" maxlength="100" required></label></div><div class="row"><button class="primary">Verify</button><button type="button" id="counter">Try 91 and 8</button></div></form><div class="result" id="verdict" aria-live="polite"></div></article><article class="box"><h2>From groups to NP</h2><p><b>Composite</b> means a whole number greater than 1 can form equal groups with more than one group and more than one item per group. For example, 12 makes 3 groups of 4.</p><p><b>A certificate</b> is a hint someone hands you. Here it is one divisor, like 3. <b>A verifier</b> checks the hint by dividing and looking at the remainder.</p><p><b>NP</b> asks whether every yes-instance has a short certificate that a deterministic algorithm can check in polynomial time. It lets us start with the hint already in hand.</p></article></div>
 <article class="notes"><h2>Build the proof</h2>
@@ -12,12 +42,31 @@
 <details><summary>Why exclude 1 and n? What about 0?</summary><p>Every positive n is divisible by 1 and itself, even a prime such as 17. Those divisors tell us nothing about compositeness. In the usual domain n ≥ 2, precisely one of “prime” and “composite” holds. Both 0 and 1 fall outside these two classes.</p></details>
 <details><summary>How can PRIMES and COMPOSITES both be in P?</summary><p><b>P</b> means a deterministic algorithm can decide the answer in polynomial time without a supplied hint. Pratt gave short certificates for primality in the 1970s. For decades, whether a deterministic polynomial-time decision method existed remained open. Agrawal, Kayal and Saxena announced one in 2002. On n ≥ 2, flipping its yes/no answer decides COMPOSITES.</p><p><b>AKS, in plain language.</b> Primes obey a special expansion rule for powers of polynomials. After preliminary checks, AKS tests this rule for carefully chosen values of a, using modular arithmetic to keep expressions small. Its test has the form (x − a)ⁿ ≡ xⁿ − a modulo n and xʳ − 1. The important result is polynomial time in L. A later variant achieves roughly L⁶ bit operations, up to logarithmic factors.</p><p>Knowing a problem is in NP leaves open whether it is also in P. If a deterministic polynomial-time algorithm were found for any NP-complete problem, it would imply P = NP.</p></details></article>
 <div class="notes"><h2>Check your understanding</h2><div id="quiz0"></div></div><div class="read"><b>Lecture 10 · Read & listen</b><p>Sipser §7.3 · Module 5, slide 2 · P21 (verifier vs solver) · P22 (SAT)</p><div id="refs0"></div></div></section>
-<section id="lesson1" hidden><div class="lower"><article class="box"><h2>Choose your own set</h2><p>Click vertices in G to build S. Switch views to see whether the remaining vertices touch every edge in G̅.</p><div class="row"><button class="choice" id="orig">Graph G</button><button class="choice" id="comp">Complement G̅</button></div><div class="board" id="sandbox"></div><div class="row"><button id="good">Try A, B, C</button><button id="broken">Try A, B, D</button></div><div class="result" id="graphresult" aria-live="polite"></div></article><article class="box"><h2>Read a graph from zero</h2><p>A <b>vertex</b> is a dot. An <b>edge</b> is a line joining two dots. Here edges go both ways, and no dot joins itself.</p><p>A <b>clique</b> is a group where every pair is joined. Three friends form a clique only if all three pairs know each other.</p><p>A <b>vertex cover</b> is a set of dots that touches every line. Imagine placing a finger on each chosen dot. Every line needs a finger at one end or both.</p><p>Two things change in the reduction. <b>Flip the edges</b> to build the new graph. <b>Choose the other dots</b> to translate a solution. The six dots themselves stay in place.</p></article></div>
-<article class="notes"><h2>Build the proof</h2><details open><summary>Why does a clique turn into a cover?</summary><p>Call the clique S. Every pair inside S has a line in G. Flip all the lines. Now there are zero lines inside S in G̅. So where can a line in G̅ go? At least one end must sit outside S. Choosing all outside vertices, written V ∖ S, therefore touches every line.</p><p><b>Run it backward.</b> If the outside vertices cover G̅, no edge can lie entirely inside S. Flip back and every pair inside S is joined again. That proves both directions of “if and only if.”</p></details>
-<details><summary>How do the input and size change?</summary><p>CLIQUE asks for a clique of size at least k. VERTEX-COVER asks for a cover of size at most a budget. Given ⟨G,k⟩, output ⟨G̅,n − k⟩, where n counts all vertices and 0 ≤ k ≤ n. A clique of size t ≥ k leaves n − t ≤ n − k vertices. Conversely a cover of size c ≤ n − k leaves at least k clique members.</p><p>With 7 dots and a clique of exactly 3, the corresponding cover has 7 − 3 = 4 dots. The transformation only needs the input graph and k. You can build the new question before you know which vertices solve it.</p></details>
-<details><summary>Why is this a polynomial-time many-one reduction?</summary><p>A many-one reduction translates one instance into one instance with the same yes/no answer. Check each of the n(n − 1)/2 distinct pairs in an adjacency matrix and flip its entry. This takes O(n²) time. The single subtraction fits in constant time in the usual word model. Flipping twice brings back G, so the same construction also reduces VERTEX-COVER to CLIQUE.</p></details>
-<details><summary>Why does this establish NP-completeness?</summary><p><b>NP-hard:</b> CLIQUE is already NP-complete. A fast solver for VERTEX-COVER would solve CLIQUE after this fast translation. <b>In NP:</b> hand the verifier a list of chosen vertices. It checks the list is within budget and every edge has an endpoint on it. A membership table lets it scan the edges once. Together these facts prove VERTEX-COVER is NP-complete.</p><p>The course chain is 3SAT ≤ₚ CLIQUE ≤ₚ VERTEX-COVER ≤ₚ HAMPATH ≤ₚ SUBSET-SUM. An arrow means the problem on the left can be translated into the one on the right. Only the CLIQUE-to-cover arrow is proved in this lesson.</p></details>
-<details><summary>Which mistakes should I watch for?</summary><p>Keep the same vertices when complementing a graph. Flip each distinct pair once. Use n − k for the budget. Finally, inspect edges individually: a cover may leave some vertices unselected, and a single missed edge makes the proposed cover fail.</p></details></article>
+<section id="lesson1" hidden><article class="notes" id="proof">
+<h2>Prove VERTEX-COVER is NP-complete</h2>
+<p>We need two results. First, we can quickly check a proposed cover. Second, a solver for VERTEX-COVER could solve a known NP-complete problem after a quick translation.</p>
+<h3>1 · State the decision problem</h3>
+<p>Given a simple undirected graph H = (V, E) and a budget b, is there a set C ⊆ V with |C| ≤ b such that for every edge uv ∈ E, u ∈ C or v ∈ C? The bars |C| count the chosen vertices. A single endpoint is enough.</p>
+<h3>2 · Show VERTEX-COVER ∈ NP</h3>
+<p><b>Certificate.</b> Supply one bit per vertex. A 1 means “in C”. This takes n bits for n vertices in the usual explicit graph representation.</p>
+<p><b>Verifier.</b> Check that there are exactly n bits and at most b ones. Scan each edge uv. Reject if both endpoint bits are 0. If every edge passes, accept.</p>
+<p>A valid cover gives an accepting certificate. If the verifier accepts, the selected vertices are within budget and touch every edge, so they form a valid cover. With m edges, the scan takes O(n + m) time using an indexed bit array and an edge list. That is polynomial.</p>
+<h3>3 · Show NP-hardness by reducing CLIQUE to VERTEX-COVER</h3>
+<p>Start from the known NP-complete problem CLIQUE. The input is a graph G and a target k. We ask whether at least k vertices are all joined in pairs. For 0 ≤ k ≤ n, build the following instance.</p>
+<div class="result"><b>f(⟨G, k⟩) = ⟨G̅, n − k⟩</b><br>Keep every vertex. For each pair of distinct vertices, put an edge in G̅ exactly when G lacks that edge. Set the budget to n − k.</div>
+<p>The construction uses only G and k. We highlighted a triangle in the animation to explain the proof. The algorithm never has to find one. If k &gt; n, return a fixed no-instance, such as one edge with budget zero.</p>
+<h3>4 · Prove both directions for any graph</h3>
+<p><b>Forward ⇒</b> Suppose G contains a clique S with |S| ≥ k. Every pair inside S is joined in G. No pair inside S is joined in G̅. Therefore every edge of G̅ has an endpoint outside S. Choose C = V ∖ S, meaning all vertices outside S. It covers every edge, and |C| = n − |S| ≤ n − k.</p>
+<p><b>Backward ⇐</b> Suppose G̅ has a cover C with |C| ≤ n − k. Set S = V ∖ C. If an edge of G̅ had both ends in S, C would miss it. Therefore no two vertices in S are joined in G̅. Every pair in S must be joined in G, making S a clique of size |S| = n − |C| ≥ k.</p>
+<p><b>Why both?</b> The forward direction preserves yes-answers. The backward direction prevents an original no-instance from becoming a yes-instance. Together they prove the answers always agree.</p>
+<h3>5 · Bound the construction time and conclude</h3>
+<p>There are n(n − 1)/2 unordered pairs. With an adjacency matrix, each pair takes constant time to check and flip. Building the complement and computing the budget take O(n²) time overall. This gives a polynomial-time many-one reduction CLIQUE ≤ₚ VERTEX-COVER.</p>
+<div class="result"><b>CLIQUE is NP-complete, so the reduction proves VERTEX-COVER is NP-hard. Step 2 proved VERTEX-COVER ∈ NP. Together, these prove VERTEX-COVER is NP-complete. ∎</b></div>
+<details><summary>How would I say this at the board?</summary><p>“First I show membership in NP. My certificate marks the chosen vertices. I count them and check every edge has a marked endpoint in polynomial time. For hardness I reduce from CLIQUE. I flip all edges and change k to n minus k in quadratic time. A clique becomes an independent set in the complement, so all remaining vertices cover every edge. Conversely, removing a cover leaves an independent set in the complement, hence a clique in the original graph. The sizes add up to n. This proves NP-hardness, and with membership in NP, NP-completeness.”</p></details>
+<details><summary>Why does the reduction arrow point this way?</summary><p>Imagine we already have a fast VERTEX-COVER solver. We can translate a CLIQUE question and ask that solver once. This shows VERTEX-COVER is at least as hard as CLIQUE. The same complement trick works in reverse, but the direction needed here starts from CLIQUE.</p></details>
+</article>
+<div class="lower"><article class="box"><h2>Practice on six vertices</h2><p>Click vertices in G to build S. Switch views to see whether the remaining vertices touch every edge in G̅.</p><div class="row"><button class="choice" id="orig">Graph G</button><button class="choice" id="comp">Complement G̅</button></div><div class="board" id="sandbox"></div><div class="row"><button id="good">Try A, B, C</button><button id="broken">Try A, B, D</button></div><div class="result" id="graphresult" aria-live="polite"></div></article><article class="box"><h2>Read a graph from zero</h2><p>A <b>vertex</b> is a dot. An <b>edge</b> is a line joining two dots. Here edges go both ways, and no dot joins itself.</p><p>A <b>clique</b> is a group where every pair is joined. Three friends form a clique only if all three pairs know each other.</p><p>A <b>vertex cover</b> is a set of dots that touches every line. Imagine placing a finger on each chosen dot. Every line needs a finger at one end or both.</p><p>Two things change in the reduction. <b>Flip the edges</b> to build the new graph. <b>Choose the other dots</b> to translate a solution. The six dots themselves stay in place.</p></article></div>
+<article class="notes"><h2>Exam reminders</h2><p>3SAT ≤ₚ CLIQUE ≤ₚ VERTEX-COVER ≤ₚ HAMPATH ≤ₚ SUBSET-SUM. Each arrow translates a question on the left into one on the right. Here we proved the second arrow.</p><details><summary>Which mistakes should I watch for?</summary><p>Keep the same vertices when complementing a graph. Flip each distinct pair once. Use n − k for the budget. Finally, inspect edges individually: a cover may leave some vertices unselected, and a single missed edge makes the proposed cover fail.</p></details></article>
 <div class="notes"><h2>Check your understanding</h2><div id="quiz1"></div></div><div class="read"><b>Lecture 11 · Read & listen</b><p>Sipser, Theorem 7.44 · Module 5, slide 5 · P27 (3SAT → CLIQUE) · P31 (3-COLOR)</p><div id="refs1"></div></div></section></main><footer><small>BCS 402 · Computability & Complexity · Dr. Arash Kermani · Canadian University Dubai</small></footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -27,11 +76,7 @@ const lessons=[
  ['Take the hint','They suggest 7. This is the certificate. Check the bounds first: 7 is bigger than 1 and smaller than 91.','1 < 7 < 91','Certificate d = 7'],
  ['Make equal groups','Divide 91 by 7. You get 13 in each group and nothing left over. Each row below holds 13 dots.','91 ÷ 7 = 13','7 rows · 13 per row · 0 left over'],
  ['Accept the certificate','Multiplying puts the groups back together. The product is exactly 91, so this certificate proves that 91 is composite.','7 × 13 = 91','✓ ACCEPT · 91 ∈ COMPOSITES']]},
- {title:'Turn a clique into a cover.',meta:'P28 / CLO-4 · Round 2 · 30 pts · Lecture 11',intro:'Watch the same six dots as their lines change. A triangle in the first graph explains which dots cover every line in the second.',diagram:'Graph transformation',steps:[
- ['Meet the graph','Each letter is one vertex. Each line is an edge. The question is whether this graph has a clique of at least three vertices.'],
- ['Find the triangle','Look at A, B and C. The three pairs AB, AC and BC all have a line, so S = {A, B, C} is a clique of size 3.'],
- ['Flip every pair','Keep the dots fixed. Every old edge disappears, and each previously missing edge appears. The three gold dots now have no lines between them.'],
- ['Pick the other dots','Select D, E and F. Trace any line in the complement: at least one end is gold. All lines are covered using 6 − 3 = 3 vertices.']]}];
+ {title:'From clique to vertex cover',meta:'P28 / CLO-4 · Round 2 · 30 pts · Lecture 11',intro:'Can we turn a question about three connected dots into a question about covering every line with two dots? Use Next to follow the proof at your own pace.',diagram:'Graph transformation'}];
 const vertices=[...'ABCDEF'], edges=new Set(['AB','AC','BC','AD','BE','CF','DE','EF']);
 const pairs=vertices.flatMap((v,i)=>vertices.slice(i+1).map(w=>v+w));
 const positions=[[120,29],[203,65],[203,143],[120,178],[37,143],[37,65]];
@@ -50,7 +95,7 @@ function render(){const data=lessons[lesson],current=data.steps[step];$('stepno'
  $('play').textContent=running?'Ⅱ Pause':'▶ Play';}
 function clock(){clearTimeout(timer);if(running&&!document.hidden)timer=setTimeout(()=>{step=(step+1)%4;render();clock()},6500*Number($('speed').value))}
 function move(s){running=false;step=s;render();clock()}
-function openLesson(i){lesson=i;step=0;running=!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];render();clock()}
+function openLesson(i){lesson=i;step=0;running=i===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;lessons.forEach((_,j)=>{$('lesson'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))});for(const k of ['title','meta','intro','diagram'])$(k).textContent=lessons[i][k];document.querySelector('.lab').hidden=i===1;$('guide').hidden=i===0;playing=false;scheduleGuide();clock();if(i===1)goTo(0,0,!matchMedia('(prefers-reduced-motion: reduce)').matches);else render()}
 $('tab0').onclick=()=>openLesson(0);$('tab1').onclick=()=>openLesson(1);$('play').onclick=()=>{running=!running;render();clock()};$('next').onclick=()=>move((step+1)%4);$('back').onclick=()=>move((step+3)%4);$('reset').onclick=()=>move(0);$('speed').onchange=clock;document.addEventListener('visibilitychange',clock);
 function verify(){const ns=$('number').value.trim(),ds=$('divisor').value.trim();let msg,pass=false;
  if(![ns,ds].every(x=>/^\d{1,100}$/.test(x)))msg='Use whole numbers written with digits only (up to 100 digits).';
@@ -73,11 +118,98 @@ $('orig').onclick=()=>{flip=false;sandbox()};$('comp').onclick=()=>{flip=true;sa
 const questions=[
  [['For n = 91, which divisor passes?',['1','13','91'],1,'13 × 7 = 91, and 1 < 13 < 91. Both 1 and 91 fail the bounds check.'],['A proposed divisor fails. What follows?',['The number is prime','Only this hint failed'],1,'91 rejects 8 and accepts 7. A no-verdict about a hint does not settle the original question.'],['What determines the input size?',['The value n','The bits used to write n'],1,'Doubling n adds about one binary digit. Polynomial verification is measured in that digit count.']],
  [['A 7-vertex graph has a 3-clique. How many vertices are outside it?',['3','4','7'],1,'Pick the other 7 − 3 = 4 vertices to cover the complement.'],['Suppose A and B are both in S and AB is missing in G. What fails?',['Nothing','The outside set misses AB in G̅'],1,'Flipping creates AB. Neither endpoint is outside S, so the outside set misses this edge.'],['What does the reduction need as input?',['G and k','G, k and a known clique'],0,'Flip all vertex pairs and subtract k from n. A solver can then answer the new question.']]];
+questions[1].push(
+ ['Why is VERTEX-COVER in NP?',['We can check a proposed cover quickly','We found a triangle'],0,'Count the marked vertices and scan each edge. The certificate has n bits and the scan is polynomial.'],
+ ['Which direction proves hardness here?',['VERTEX-COVER ≤ₚ CLIQUE','CLIQUE ≤ₚ VERTEX-COVER'],1,'Start from the known NP-complete problem. A VERTEX-COVER solver could then answer any CLIQUE question.'],
+ ['Why prove the backward direction?',['To rule out false yes-answers','To count the edges'],0,'If the new graph has a cover within budget, the original must contain a large enough clique.']);
 questions.forEach((qs,i)=>qs.forEach(([prompt,opts,answer,why])=>{const box=document.createElement('div');box.className='quiz';const p=document.createElement('p');p.textContent=prompt;box.append(p);const out=document.createElement('output');out.setAttribute('aria-live','polite');opts.forEach((s,j)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{out.textContent=(j===answer?'Correct. ':'Try again. ')+why};box.append(b)});box.append(out);$('quiz'+i).append(box)}));
 const base='https://arashkermaniprojects.github.io/computibility_and_complexity/';
 function link(id,url,label){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;$(id).append(a)}
 link('refs0',base+'tools/p54-composites-verifier.html','Original P54 lesson');link('refs0','https://annals.math.princeton.edu/2004/160-2/p12','AKS paper');link('refs0','https://mathworld.wolfram.com/AKSPrimalityTest.html','AKS running times');
 link('refs1',base+'tools/p28-clique-to-vc.html','Original P28 lesson');
 for(const [id,file,label] of [[0,'54-s1','Theory'],[0,'54-s2','Demo'],[0,'54-s3','Pitfalls'],[0,'54-s5','Further reading'],[1,'28-s2','Demo']])link('refs'+id,base+'audio/sections/p'+file+'.mp3','♫ '+label+' audio');
-verify();sandbox();openLesson(0);
+const scenes=[
+ ['Triangle','Find three dots that all connect','A, B and C form a clique. Trace the three gold lines. Every pair is connected. The other two dots are D and E.','AB ✓  ·  AC ✓  ·  BC ✓    —    Three dots need all three connections.'],
+ ['Remove','Erase each existing line','Compare AB on both sides. It exists on the left, so it disappears on the right. Do the same for AC, BC, AD and CE.','The right side is halfway through the flip. All five dots stay in place.'],
+ ['Add','Draw each missing line','A and E had no line on the left, so add AE on the right. Repeat for every missing pair. Look at the gold dots. None are joined to each other now.','The new edges are AE, BD, BE, CD and DE. A set with no edges inside it is called an independent set.'],
+ ['Choose','Take the dots outside the triangle','Choose D and E on the right. Any line that missed both would have to join two of A, B and C. We just saw that there are no such lines.','5 total − 3 in the clique = 2 in the cover. The graph changed first. Now we changed which dots we chose.'],
+ ['Check','Check every line, one by one','Select an edge below. Follow the bright line to a circled endpoint. Every edge needs at least one chosen endpoint.'],
+ ['Break','What if we remove E from the cover?','Keep D selected. AE and BE turn red because neither end of either line is selected. One missed edge is enough to reject a proposed cover.','D alone misses AE and BE. Choose Next to put E back and reason in reverse.'],
+ ['Reverse','Start with the cover and go backward','Put E back. D and E cover every edge on the right. That forces A, B and C to have no edges among themselves there. Flip back to the left and all three pairs are joined.','A cover of at most 2 leaves at least 3 vertices. The proof below shows why this works for every graph.']
+];
+const points={A:[34,94],B:[140,26],C:[246,94],D:[48,195],E:[232,195]};
+const oldLines=['AB','AC','BC','AD','CE'],newLines=['AE','BD','BE','CD','DE'];
+let phase=0,edgeIndex=0,playing=false,guideTimer;
+function drawSide(right){
+ const after=right&&phase>=1;
+ const chosen=right&&phase>=3?(phase===5?'D':'DE'):'';
+ const trace=right&&phase===4?newLines[edgeIndex]:'';
+ const lines=after&&phase>=2?newLines:oldLines;
+ let markup='';
+ lines.forEach((pair,i)=>{
+  const [[x,y],[u,v]]=[...pair].map(key=>points[key]);
+  let style='',delay=0;
+  if(!after&&i<3)style='gold';
+  if(right&&phase===1)style='erased';
+  if(right&&phase===2){style='reveal';delay=i*.24}
+  if(pair===trace)style='trace';
+  if(right&&phase===5&&!pair.includes('D'))style='fail';
+  markup+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+style+'" style="animation-delay:'+delay+'s"/>';
+ });
+ for(const [v,[x,y]] of Object.entries(points)){
+  const selected=chosen.includes(v);
+  const cls=selected?'cover':(!right||phase<3)&&'ABC'.includes(v)?'clique':'';
+  markup+='<g class="'+cls+'"><circle cx="'+x+'" cy="'+y+'" r="18"/><text x="'+x+'" y="'+y+'">'+v+'</text></g>';
+  if(selected&&trace.includes(v))markup+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="24"/>';
+ }
+ const desc=right&&phase===1?'Edges removed':lines.join(', ');
+ return '<svg viewBox="0 0 280 224" role="img" aria-label="Edges '+desc+'. Selected '+(chosen||'ABC')+'">'+markup+'</svg>';
+}
+function guideRender(){
+ const [,title,body,note]=scenes[phase];
+ $('count').textContent='Step '+(phase+1)+' of '+scenes.length;
+ $('explain').innerHTML='<h2>'+title+'</h2><p>'+body+'</p>';
+ $('left').innerHTML=drawSide(false);
+ $('right').innerHTML=drawSide(true);
+ $('right').previousElementSibling.textContent=phase===0?'Copy of G':phase===1?'Flip in progress':'G̅ · Complement';
+ $('leftKey').textContent='Clique · A, B, C';
+ $('rightKey').textContent=['Same five dots','Old lines removed','No lines inside ABC','Cover · D, E','Cover · D, E','Only D selected','Cover restored · D, E'][phase];
+ if(phase===4){
+  const pair=newLines[edgeIndex];
+  const ends=[...pair].filter(v=>'DE'.includes(v)).join(' and ');
+  $('inspect').innerHTML='<div class="row">'+newLines.map((e,i)=>'<button aria-pressed="'+(edgeIndex===i)+'" data-edge="'+i+'">'+e+'</button>').join('')+'</div><b>'+pair+' is covered by '+ends+'.</b> '+(edgeIndex===4?'All five edges pass the check.':'The white ring marks the selected endpoint.');
+ }else $('inspect').textContent=note;
+ $('prevG').disabled=phase===0;
+ $('nextG').textContent=phase===6?'Read proof ↓':phase===4&&edgeIndex<4?'Next edge →':'Next →';
+ $('playG').textContent=playing?'Ⅱ Pause':'▶ Play';
+ [...$('jump').children].forEach((b,i)=>b.setAttribute('aria-current',phase===i?'step':'false'));
+}
+function scheduleGuide(){
+ clearTimeout(guideTimer);
+ if(playing&&!document.hidden)guideTimer=setTimeout(()=>advance(true),Number($('speedG').value)*(phase===4?3300:8000));
+}
+function goTo(p,e=0,auto=false){
+ phase=p;edgeIndex=e;playing=auto;guideRender();scheduleGuide();
+}
+function advance(auto){
+ if(phase===4&&edgeIndex<4)goTo(4,edgeIndex+1,auto);
+ else if(phase===6&&!auto){playing=false;scheduleGuide();$('playG').textContent='▶ Play';$('proof').scrollIntoView()}
+ else goTo((phase+1)%scenes.length,0,auto);
+}
+scenes.forEach(([label],i)=>{
+ const b=document.createElement('button');b.textContent=(i+1)+' · '+label;b.onclick=()=>goTo(i);$('jump').append(b);
+});
+$('inspect').onclick=e=>{if(e.target.dataset.edge!==undefined){const i=Number(e.target.dataset.edge);goTo(4,i);$('inspect').querySelectorAll('button')[i].focus()}};
+$('nextG').onclick=()=>advance(false);
+$('prevG').onclick=()=>phase===4&&edgeIndex>0?goTo(4,edgeIndex-1):goTo(Math.max(0,phase-1),phase===5?4:0);
+$('playG').onclick=()=>{playing=!playing;$('playG').textContent=playing?'Ⅱ Pause':'▶ Play';scheduleGuide()};
+$('resetG').onclick=()=>goTo(0);
+$('speedG').onchange=scheduleGuide;
+document.addEventListener('visibilitychange',scheduleGuide);
+
+function route(){openLesson(location.hash==='#clique'||location.hash==='#proof'?1:0)}
+$('tab0').onclick=()=>{history.replaceState(null,'','#composites');openLesson(0)};
+$('tab1').onclick=()=>{history.replaceState(null,'','#clique');openLesson(1)};
+window.addEventListener('hashchange',()=>{if(location.hash==='#proof'){playing=false;scheduleGuide();$('playG').textContent='▶ Play';if(!lesson)openLesson(1)}else route()});
+verify();sandbox();route();
 </script></html>
